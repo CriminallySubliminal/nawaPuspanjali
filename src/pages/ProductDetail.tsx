@@ -5,12 +5,12 @@ import { getProductBySlug, brands, sizes as allSizeSpecs, rulings as allRulingSp
 import { getCoverImage } from '../data/covers';
 import { EmptyState } from '../components/ui/EmptyState';
 
-import twoLinedImg from '../assets/images/rulings/2-Lined.png';
-import fourLinedImg from '../assets/images/rulings/4-Lined.png';
-import graphImg from '../assets/images/rulings/Graph.png';
-import gridImg from '../assets/images/rulings/Grid.png';
-import spiralImg from '../assets/images/rulings/Spiral.png';
-import blankImg from '../assets/images/rulings/blank.avif';
+import twoLinedImg from '../assets/images/rulings/2-Lined.png?w=800&format=webp';
+import fourLinedImg from '../assets/images/rulings/4-Lined.png?w=800&format=webp';
+import graphImg from '../assets/images/rulings/Graph.png?w=800&format=webp';
+import gridImg from '../assets/images/rulings/Grid.png?w=800&format=webp';
+import spiralImg from '../assets/images/rulings/Spiral.png?w=800&format=webp';
+import blankImg from '../assets/images/rulings/blank.avif?w=800&format=webp';
 
 function SizeBadgeWithPopover({ size }: { size: SizeSpec }) {
     const [isHovered, setIsHovered] = useState(false);
