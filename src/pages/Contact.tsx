@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import GridPattern from '@/components/ui/grid-pattern';
 import { cn } from '@/lib/utils';
 import { useState, useRef, type FormEvent } from 'react';
 import emailjs from "@emailjs/browser";
@@ -81,19 +80,7 @@ export function Contact() {
     };
 
     return (
-        <div className="min-h-screen bg-ivory relative overflow-hidden">
-            {/* Background Grid Pattern */}
-            <GridPattern
-                width={40}
-                height={40}
-                x={-1}
-                y={-1}
-                strokeDasharray={"4 2"}
-                className={cn(
-                    "fixed inset-0 z-0 opacity-30 text-warm-gray-dark",
-                )}
-            />
-
+        <div className="min-h-screen bg-paper relative overflow-hidden">
             {/* ─── Hero Section ─── */}
             <section className="relative py-20 lg:py-28 overflow-hidden">
                 <div className="container-wide relative z-10 text-center">
@@ -103,20 +90,14 @@ export function Contact() {
                         variants={fadeUp}
                         className="max-w-3xl mx-auto"
                     >
-                        <h1 className="text-5xl md:text-7xl font-bold text-charcoal mb-6 tracking-tight">
-                            Let's{' '}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-amber-400">
-                                Connect
-                            </span>
+                        <h1 className="text-5xl md:text-7xl font-bold text-ink mb-6 tracking-tight">
+                            Let's Connect
                         </h1>
-                        <p className="text-xl text-slate-text max-w-2xl mx-auto leading-relaxed">
+                        <p className="text-xl text-graphite max-w-2xl mx-auto leading-relaxed">
                             Have questions about our products, want to place a bulk order? We're here to help.
                         </p>
                     </motion.div>
                 </div>
-                {/* Decorative blurs */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-amber-200/20 rounded-full blur-3xl -z-10 pointer-events-none" />
-                <div className="absolute top-0 right-0 w-72 h-72 bg-teal-200/15 rounded-full blur-3xl pointer-events-none" />
             </section>
 
             {/* ─── Quick Contact Cards ─── */}
