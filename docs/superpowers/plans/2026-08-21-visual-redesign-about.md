@@ -1,6 +1,6 @@
 # Visual Redesign — About Page Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Rebuild `src/pages/About.tsx` — the heaviest page in the redesign — per the approved spec: real facility photography replaces the fake placeholder visuals, the generic stock-photo team trio is cut, the animated org-chart connector becomes a plain static divider, the machinery showcase and leadership cards get the flat/sharp treatment, and every remaining `font-serif`/`font-handwriting`/gradient-text usage converts to the single sans and solid ink.
 
@@ -29,7 +29,7 @@
 - Consumes: none new for the hero. `facility2` image import (new) for "Rooted in Heritage."
 - Produces: no new exports.
 
-- [ ] **Step 1: Flatten the hero headline**
+- [x] **Step 1: Flatten the hero headline**
 
 Find:
 
@@ -59,7 +59,7 @@ Replace with:
 
 (`termImg` is a real logo/seal asset, not a placeholder — left as-is. Only the gradient text is flattened to solid ink, matching every other headline in the redesign.)
 
-- [ ] **Step 2: Cut the stock-photo team trio, replace the decorative SVG box with a real photo**
+- [x] **Step 2: Cut the stock-photo team trio, replace the decorative SVG box with a real photo**
 
 Find the whole "Section 1: Our Story" block, from `{/* Section 1: Our Story (Text Left, Visual Right) */}` through its closing `</section>`. Replace it with:
 
@@ -116,7 +116,7 @@ This drops the "Trusted by Thousands" stock-photo avatar stack entirely (redunda
 
 **Correction found during execution:** this task originally deferred removing the now-dead `documentSvg`/`team1`/`team2`/`team3` imports to Task 5's sweep. That doesn't work — same as the Landing plan's `distributionDistricts` issue, this project's `noUnusedLocals` tsconfig setting fails the build (`TS6133`) on unused top-level imports immediately, not just at lint time. Remove all four imports in this task, not Task 5.
 
-- [ ] **Step 3: Add the `facility2` import**
+- [x] **Step 3: Add the `facility2` import**
 
 Near the top of `src/pages/About.tsx`, alongside the other image imports, add:
 
@@ -124,14 +124,14 @@ Near the top of `src/pages/About.tsx`, alongside the other image imports, add:
 import facility2 from '../assets/images/photos/factory-2.webp?w=1600&format=webp';
 ```
 
-- [ ] **Step 4: Verify**
+- [x] **Step 4: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server on the About page: confirm the hero headline is solid ink (no gradient), and "Rooted in Heritage" shows a real facility photo instead of the placeholder SVG box, with the stock-photo trio and "Trusted by Thousands" caption gone entirely.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/pages/About.tsx
@@ -159,7 +159,7 @@ EOF
 - Consumes: `facility3`, `warehouse1` image imports (new).
 - Produces: no new exports.
 
-- [ ] **Step 1: Replace the placeholder 2x2 grid**
+- [x] **Step 1: Replace the placeholder 2x2 grid**
 
 Find the whole "Section 3: Quality" block, from `{/* Section 3: Quality (Visual Left, Text Right) */}` through its closing `</section>`. Replace it with:
 
@@ -231,21 +231,21 @@ Find the whole "Section 3: Quality" block, from `{/* Section 3: Quality (Visual 
 
 This replaces the fake dot-pattern "Premium Paper" swatch and the two generic colored icon boxes (one of which was already commented out in the source) with two real photos in a simple flat-bordered split, and gives the section a subtle `bg-surface` background to separate it from the sections above/below (replacing the previous `bg-white/50 backdrop-blur-sm`, dropping the last backdrop-blur on this page).
 
-- [ ] **Step 2: Add the image imports**
+- [x] **Step 2: Add the image imports**
 
 ```tsx
 import facility3 from '../assets/images/photos/factory-3.webp?w=1600&format=webp';
 import warehouse1 from '../assets/images/photos/warehouse-1.webp?w=1600&format=webp';
 ```
 
-- [ ] **Step 3: Verify**
+- [x] **Step 3: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server: confirm "Uncompromising Quality" shows two real photos side by side (staggered vertically), no dot-pattern texture, no colored icon placeholders, no backdrop-blur.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/About.tsx
@@ -273,7 +273,7 @@ EOF
 - Consumes: none new (all 3 machine photo imports already exist in this file).
 - Produces: no new exports.
 
-- [ ] **Step 1: Restyle the machine image frame and decorative accents**
+- [x] **Step 1: Restyle the machine image frame and decorative accents**
 
 Find:
 
@@ -326,7 +326,7 @@ Replace with:
 
 (Drops the rounded-2xl/shadow-2xl frame, the hover-zoom on the image, the gradient overlay, and the decorative blurred circle — all replaced with the same flat bordered-frame treatment used for photos everywhere else in the redesign. `cn` stays imported and used elsewhere in this file — the outer machine-row wrapper and `GridPattern`'s className both still call it — so no import cleanup is needed from this step.)
 
-- [ ] **Step 2: Restyle the text side**
+- [x] **Step 2: Restyle the text side**
 
 Find:
 
@@ -364,14 +364,14 @@ Replace with:
                                     </div>
 ```
 
-- [ ] **Step 3: Verify**
+- [x] **Step 3: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server: confirm all 3 machine photos show in flat-bordered frames with no shadow, no gradient wash, no hover-zoom, and no blurred decorative circles; headings read in the sans font (no serif), and the small accent dot is crimson.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/About.tsx
@@ -398,7 +398,7 @@ EOF
 - Consumes: `Card` from `../components/ui/Card` (new import).
 - Produces: no new exports.
 
-- [ ] **Step 1: Flatten the founder block**
+- [x] **Step 1: Flatten the founder block**
 
 Find:
 
@@ -440,7 +440,7 @@ Replace with:
 
 (Drops the thick white ring/shadow/hover-zoom on the founder photo and the italic serif quote styling — Moderustic has no italic cut declared in its `@font-face`, so `italic` on this page was rendering as browser-synthesized oblique text; dropping it avoids that. The photo keeps its circular crop — a headshot avatar reads as a neutral, functional shape, not the kind of decorative pill the "sharp corners" rule targets.)
 
-- [ ] **Step 2: Replace the animated connector with a static divider**
+- [x] **Step 2: Replace the animated connector with a static divider**
 
 Find the whole `{/* Connector Line (Animated) */}` block, from that comment through its closing `</div>` (the block containing the vertical line, horizontal line, and 4 staggered bottom lines). Replace it with:
 
@@ -448,7 +448,7 @@ Find the whole `{/* Connector Line (Animated) */}` block, from that comment thro
                         <div className="mx-auto h-16 w-px bg-border" />
 ```
 
-- [ ] **Step 3: Flatten the director cards**
+- [x] **Step 3: Flatten the director cards**
 
 Find:
 
@@ -517,20 +517,20 @@ Replace with:
 
 (Each director card is now a `Card` — flat border, sharp corners, `hover:border-ink` — instead of a borderless block that only gained a shadow on hover. Drops the photo hover-zoom, the serif/italic quote styling, and the color-shift-on-hover name text.)
 
-- [ ] **Step 4: Add the `Card` import**
+- [x] **Step 4: Add the `Card` import**
 
 ```tsx
 import { Card } from '../components/ui/Card';
 ```
 
-- [ ] **Step 5: Verify**
+- [x] **Step 5: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server: confirm the founder's photo has a thin flat ring (not a thick white shadow ring) and the quote is upright (not italic); confirm a plain short vertical line sits between the founder and the 4 director cards (no drawn/staggered animation); confirm each director card has a visible flat border, sharp corners, and darkens its border on hover with no lift.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/pages/About.tsx
@@ -560,7 +560,7 @@ EOF
 - Consumes: `buttonVariants` from `../components/ui/button-variants` (new import).
 - Produces: no new exports.
 
-- [ ] **Step 1: Flatten the CTA section**
+- [x] **Step 1: Flatten the CTA section**
 
 Find:
 
@@ -613,13 +613,13 @@ Replace with:
 
 (Replaces the gradient-border-box pattern with a plain flat-bordered box, and promotes "Explore Our Collection" to the page's one primary crimson action.)
 
-- [ ] **Step 2: Add the `buttonVariants` import**
+- [x] **Step 2: Add the `buttonVariants` import**
 
 ```tsx
 import { buttonVariants } from '../components/ui/button-variants';
 ```
 
-- [ ] **Step 3: Sweep for leftover retired-font classes and stock colors**
+- [x] **Step 3: Sweep for leftover retired-font classes and stock colors**
 
 (Task 1 already removed the `documentSvg`/`team1`/`team2`/`team3` imports, once it turned out that had to happen immediately rather than being deferred here — see that task's correction note.)
 
@@ -627,7 +627,7 @@ Run: `grep -n "font-serif\|font-handwriting\|italic" src/pages/About.tsx` — ex
 
 Run: `grep -n "bg-amber-100\|border-4 border-white\|shadow-xl\|shadow-lg\|shadow-2xl" src/pages/About.tsx` — expect no matches (these were the literal-stock-color and heavy-shadow patterns this plan targeted across all 5 tasks).
 
-- [ ] **Step 4: Verify**
+- [x] **Step 4: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
@@ -635,7 +635,7 @@ Run: `npx eslint src/pages/About.tsx` — expect no new errors.
 
 Open the dev server and read through the whole page top to bottom at mobile and desktop widths: hero, heritage, quality, machinery, leadership, CTA — confirm no leftover gradients, stock-photo trio, placeholder boxes, animated connector, or serif/italic text anywhere, and that the bottom CTA button is crimson.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/pages/About.tsx
