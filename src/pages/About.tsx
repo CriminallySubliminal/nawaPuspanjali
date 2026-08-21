@@ -228,24 +228,15 @@ export function About() {
                                     whileInView={{ opacity: 1, x: 0 }}
                                     viewport={{ once: true, margin: "-100px" }}
                                     transition={{ duration: 0.8 }}
-                                    className={cn(
-                                        "relative group",
-                                        machine.alignment === "right" ? "lg:order-2" : ""
-                                    )}
+                                    className={machine.alignment === "right" ? "lg:order-2" : ""}
                                 >
-                                    <div className="relative aspect-video rounded-2xl overflow-hidden bg-white shadow-2xl border border-amber-100/30">
+                                    <div className="relative aspect-video overflow-hidden rounded-[4px] border border-border bg-paper">
                                         <img
                                             src={machine.image}
                                             alt={machine.title}
-                                            className="absolute inset-0 w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-700"
+                                            className="absolute inset-0 w-full h-full object-contain p-4"
                                         />
-                                        <div className="absolute inset-0 bg-gradient-to-tr from-charcoal/5 to-transparent pointer-events-none" />
                                     </div>
-                                    {/* Decorative accents */}
-                                    <div className={cn(
-                                        "absolute -z-10 w-48 h-48 bg-amber-400/5 rounded-full blur-3xl",
-                                        machine.alignment === "left" ? "-top-10 -left-10" : "-bottom-10 -right-10"
-                                    )} />
                                 </motion.div>
 
                                 <motion.div
@@ -257,17 +248,17 @@ export function About() {
                                         machine.alignment === "right" ? "lg:order-1" : ""
                                     )}
                                 >
-                                    <span className="text-amber-600 font-bold tracking-widest uppercase text-xs mb-3 block">
+                                    <span className="text-crimson font-bold tracking-widest uppercase text-xs mb-3 block">
                                         {machine.subtitle}
                                     </span>
-                                    <h3 className="text-3xl font-bold text-charcoal mb-6 font-serif">
+                                    <h3 className="text-3xl font-bold text-ink mb-6">
                                         {machine.title}
                                     </h3>
-                                    <p className="text-lg text-slate-text leading-relaxed mb-6">
+                                    <p className="text-lg text-graphite leading-relaxed mb-6">
                                         {machine.description}
                                     </p>
-                                    <div className="flex items-center gap-2 text-charcoal font-medium">
-                                        <div className="w-2 h-2 rounded-full bg-amber-500"></div>
+                                    <div className="flex items-center gap-2 text-ink font-medium">
+                                        <div className="w-2 h-2 rounded-full bg-crimson"></div>
                                         <span>Industry Standard Quality</span>
                                     </div>
                                 </motion.div>
