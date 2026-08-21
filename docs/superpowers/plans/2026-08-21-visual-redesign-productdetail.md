@@ -1,6 +1,6 @@
 # Visual Redesign — ProductDetail Page Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Bring `src/pages/ProductDetail.tsx` in line with the Modern Industrial system — flat borders and sharp corners instead of large rounded corners and shadows, the "Inquire" CTA promoted to the page's one primary crimson action, and two small motion cleanups (an infinite pulsing ripple dropped, the ruling zoom modal's backdrop-blur chrome flattened).
 
@@ -28,7 +28,7 @@
 - Consumes: `buttonVariants` from `../components/ui/button-variants` (new import); `Card` from `../components/ui/Card` (new import).
 - Produces: no new exports — `ProductDetail` keeps its existing signature.
 
-- [ ] **Step 1: Breadcrumb section and cover image**
+- [x] **Step 1: Breadcrumb section and cover image**
 
 Find:
 
@@ -56,7 +56,7 @@ Replace with:
                                 <div className="aspect-[3/4] overflow-hidden rounded-[4px] border border-border">
 ```
 
-- [ ] **Step 2: Brand badge and size badge — fix the un-retargeted stock Tailwind colors**
+- [x] **Step 2: Brand badge and size badge — fix the un-retargeted stock Tailwind colors**
 
 Find:
 
@@ -88,7 +88,7 @@ Replace with:
 
 (The popover tooltip itself — `bg-charcoal text-ivory ... rounded-none` — already resolves to ink/paper via the Foundation retarget and is already sharp-cornered; leave it as-is.)
 
-- [ ] **Step 3: Ruling info button — drop the infinite pulse, fix stock colors**
+- [x] **Step 3: Ruling info button — drop the infinite pulse, fix stock colors**
 
 Find:
 
@@ -117,7 +117,7 @@ Replace with:
 
 This drops the always-looping decorative ripple entirely — the hover tooltip and click-to-scroll behavior are unchanged, just without the infinite animation, per "minimal, purposeful motion."
 
-- [ ] **Step 4: Price color and the "Inquire" CTA**
+- [x] **Step 4: Price color and the "Inquire" CTA**
 
 Find:
 
@@ -156,7 +156,7 @@ Add the import near the top of the file, alongside the other component imports:
 import { buttonVariants } from '../components/ui/button-variants';
 ```
 
-- [ ] **Step 5: Ruling gallery cards**
+- [x] **Step 5: Ruling gallery cards**
 
 Find:
 
@@ -200,7 +200,7 @@ Replace with:
 
 (This drops the image zoom-on-hover scale effect and the shadow-on-hover, replacing both with the same flat border-color-change hover treatment as every other card in the redesign. The outer `motion.div`'s `className` attribute is the only thing changing here — its `key`/`initial`/`whileInView`/`transition` props above it are untouched.)
 
-- [ ] **Step 6: Zoom modal**
+- [x] **Step 6: Zoom modal**
 
 Find:
 
@@ -252,7 +252,7 @@ Replace with:
 
 This replaces the backdrop-blur chrome with a solid ink overlay (per the design spec's explicit call for this page: "restyled with a sharp-cornered frame and a solid ink overlay instead of the current backdrop-blur chrome") and flattens the modal's corners/shadow to match every other surface in the redesign.
 
-- [ ] **Step 7: Verify**
+- [x] **Step 7: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
@@ -266,7 +266,7 @@ Open the dev server on a product detail page (e.g. `/notebooks/<any-slug>`):
 - Confirm the ruling gallery cards are flat-bordered with no shadow, and clicking one still opens the zoom modal.
 - Confirm the zoom modal has a solid dark ink backdrop (no blur), sharp-cornered white/paper panel, and its close button and outside-click-to-close still work.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add src/pages/ProductDetail.tsx
