@@ -1,6 +1,6 @@
 # Visual Redesign — Landing Page Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Rebuild `src/pages/Landing.tsx` (and its two sub-components, `UnifiedFeaturesSection.tsx` and the product-lines carousel) to match the approved visual redesign spec's Landing section, consuming the Foundation plan's tokens and `Button`/`Card` primitives.
 
@@ -31,7 +31,7 @@ Copied verbatim from the design spec, plus what Foundation actually produced (ve
 - Consumes: `buttonVariants` from `../components/ui/button-variants` (new import); existing `currentSlide` state and `facilityImages` array (unchanged, still auto-advances every 4000ms via the existing `useEffect`).
 - Produces: no new exports — `Landing` keeps its existing signature.
 
-- [ ] **Step 1: Replace the entire hero `<section>`**
+- [x] **Step 1: Replace the entire hero `<section>`**
 
 In `src/pages/Landing.tsx`, replace everything from the opening comment `{/* ===== TEMPORARY HERO SECTION (Testing) ===== */}` through the closing `{/* ===== END TEMPORARY HERO SECTION ===== */}` comment (the full hero section, both duplicate "TEMPORARY" comment lines, the desktop full-bleed background block, the content grid with mobile/desktop branching, and the accent-glow blocks) with:
 
@@ -95,7 +95,7 @@ In `src/pages/Landing.tsx`, replace everything from the opening comment `{/* ===
 
 This drops the gradient-text headline, the dual desktop-background/mobile-card branching, the animated glow-orb blurs, and the backdrop-blur label pill — replacing the label with a solid `bg-ink/80` chip. The facility slideshow keeps its exact existing cycling behavior (same `facilityImages` array, same `currentSlide` state, same 4-second interval already defined earlier in the component) — only its container shrunk from full-bleed background to a bordered inset image.
 
-- [ ] **Step 2: Add the `buttonVariants` import**
+- [x] **Step 2: Add the `buttonVariants` import**
 
 Near the top of `src/pages/Landing.tsx`, alongside the existing `import Carousel from '../components/ui/Carousel';` line, add:
 
@@ -105,14 +105,14 @@ import { buttonVariants } from '../components/ui/button-variants';
 
 (Leave the `Carousel` import in place for now — Task 4 removes it.)
 
-- [ ] **Step 3: Verify**
+- [x] **Step 3: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server (desktop width): confirm the headline reads in solid ink (no gradient), a short crimson rule sits under it, "Explore Products" is a solid crimson button and "Learn About Us" is an ink-outlined button, and the facility photo appears as a bordered inset on the right that crossfades between images every ~4 seconds. Resize to mobile: confirm the layout stacks (text above photo) and stays readable.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/Landing.tsx
@@ -139,7 +139,7 @@ EOF
 - Consumes: existing `Marquee` import (unwrapped `react-fast-marquee` default) and `logos` array — both unchanged.
 - Produces: no new exports.
 
-- [ ] **Step 1: Remove the pull-quote block, keep and restyle the marquee**
+- [x] **Step 1: Remove the pull-quote block, keep and restyle the marquee**
 
 Find the `{/* ===== LOGO MARQUEE SECTION ===== */}` section. Replace the whole section (from that comment through the closing `</section>`, which currently contains the decorative quote-mark background div, the Ananda-font italic pull-quote block, and the `<Marquee>`) with:
 
@@ -158,14 +158,14 @@ Find the `{/* ===== LOGO MARQUEE SECTION ===== */}` section. Replace the whole s
 
 This removes the decorative giant quote-mark watermark and the Nepali philosophy pull-quote (Ananda's only other usage besides the footer — cut per the spec, not re-fonted), and gives the marquee an explicit, slower `speed={30}` (the library's default is 50) instead of the previous glass/gradient-heavy framing.
 
-- [ ] **Step 2: Verify**
+- [x] **Step 2: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server: confirm the 4 brand logos scroll past at a visibly slower, steady pace, with no leftover quote-mark decoration or Nepali text above them.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/pages/Landing.tsx
@@ -192,7 +192,7 @@ EOF
 - Consumes: `Card` from `../ui/Card` (new import); `lucide-react` icons (existing: `Leaf`, `Recycle`, `GraduationCap`, `Sun`, `Sprout` — unchanged).
 - Produces: no new exports — `UnifiedFeaturesSection`'s default export signature is unchanged, still consumed by `Landing.tsx` with no prop changes.
 
-- [ ] **Step 1: Replace the imports**
+- [x] **Step 1: Replace the imports**
 
 In `src/components/layout/UnifiedFeaturesSection.tsx`, replace:
 
@@ -206,7 +206,7 @@ with:
 import { Card } from '../ui/Card';
 ```
 
-- [ ] **Step 2: Replace the `<GlowingCards>` wrapper and all 7 `<GlowingCard>` children**
+- [x] **Step 2: Replace the `<GlowingCards>` wrapper and all 7 `<GlowingCard>` children**
 
 Replace the whole block from `<GlowingCards` through its matching `</GlowingCards>` with:
 
@@ -327,7 +327,7 @@ Replace the whole block from `<GlowingCards` through its matching `</GlowingCard
 
 This preserves the exact same asymmetric mosaic sizing (2×2 feature card, tall card, wide card, three standard cards, the same `hidden md:...` breakpoints that hide the 4 "quality" cards below the fold on mobile) — only the color treatment changes: every card is now `Card` (flat paper background, 1px border, `hover:border-ink`, no shadow), every icon chip is a neutral `bg-surface` square instead of a per-feature bespoke color, and the two previously dark-filled "hero" cards (Eco-Conscious, Premium Finish) are now paper-background like every other card — the asymmetric *size* carries the visual rhythm, not a color split.
 
-- [ ] **Step 3: Delete the now-dead `glowing-cards.tsx`**
+- [x] **Step 3: Delete the now-dead `glowing-cards.tsx`**
 
 Run: `grep -rn "glowing-cards\|GlowingCards\|GlowingCard" src/` — expected: no matches (confirms Step 2 removed the only usage).
 
@@ -335,14 +335,14 @@ Run: `grep -rn "glowing-cards\|GlowingCards\|GlowingCard" src/` — expected: no
 rm src/components/lightswind/glowing-cards.tsx
 ```
 
-- [ ] **Step 4: Verify**
+- [x] **Step 4: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success (confirms nothing else imported `glowing-cards.tsx`).
 
 Open the dev server at desktop width: confirm all 7 cards render in the same asymmetric grid layout as before, all with flat borders on a paper background (no glow, no per-card color), and that hovering a card changes its border to ink with no lift/shadow. Check mobile width: confirm only the 3 standard cards show (the 4 `hidden md:...` cards stay hidden below `md`), matching the original responsive behavior.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/layout/UnifiedFeaturesSection.tsx
@@ -373,7 +373,7 @@ EOF
 - Consumes: `Card` from `../components/ui/Card` (new import); existing `productLines` array (modified — see Step 2).
 - Produces: no new exports.
 
-- [ ] **Step 1: Replace the carousel section**
+- [x] **Step 1: Replace the carousel section**
 
 Find the `{/* Product Lines Preview */}` section. It currently opens with `<section className="py-12 md:py-24 bg-ivory w-full hidden md:block">` — note the `hidden md:block`, which is why this section is invisible on mobile today. Replace the entire section (through its closing `</section>`) with:
 
@@ -425,11 +425,11 @@ Find the `{/* Product Lines Preview */}` section. It currently opens with `<sect
 
 This section now renders at every breakpoint (the `hidden md:block` restriction is gone) as a 2-column grid on mobile and a 4-column grid from `lg` up, replacing the drag/autoplay/3D-rotate carousel with a plain grid of flat-bordered cards.
 
-- [ ] **Step 2: Drop the unused `color` field from `productLines`**
+- [x] **Step 2: Drop the unused `color` field from `productLines`**
 
 Find the `productLines` array (near the bottom of the file). Each entry has a `color:` property (e.g. `color: '#b45309'`) that only the old carousel consumed for its `borderTop` styling — the new grid doesn't read it. Remove the `color:` line from all 4 entries, leaving `name`, `tagline`, `href`, and `image`.
 
-- [ ] **Step 3: Remove the now-unused `Carousel` import**
+- [x] **Step 3: Remove the now-unused `Carousel` import**
 
 Delete the line:
 
@@ -443,7 +443,7 @@ Add, alongside the `buttonVariants` import from Task 1:
 import { Card } from '../components/ui/Card';
 ```
 
-- [ ] **Step 4: Delete the now-dead `Carousel.tsx` and its stylesheet**
+- [x] **Step 4: Delete the now-dead `Carousel.tsx` and its stylesheet**
 
 Run: `grep -rn "components/ui/Carousel\b" src/` — expected: no matches.
 
@@ -451,14 +451,14 @@ Run: `grep -rn "components/ui/Carousel\b" src/` — expected: no matches.
 rm src/components/ui/Carousel.tsx src/components/ui/Carousel.css
 ```
 
-- [ ] **Step 5: Verify**
+- [x] **Step 5: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server at mobile width: confirm the "Our Product Lines" section now appears (it was previously invisible below `md`), showing a 2-column grid of the 4 brand cards. At desktop width: confirm a 4-column grid, each card flat-bordered with a hover border-color change, no drag/autoplay behavior.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/pages/Landing.tsx
@@ -490,7 +490,7 @@ EOF
 
 **Correction found during execution:** this task originally planned to leave the now-unused `distributionDistricts` array in place as out-of-scope cleanup. That doesn't work — this project's `tsconfig` has `noUnusedLocals` enabled, so an unused top-level `const` array fails the build (`TS6133`), not just lint. The array must be deleted in this same task for the build to stay green; Step 1 below includes that deletion.
 
-- [ ] **Step 1: Remove the two scrolling marquees, unhide the static summary card**
+- [x] **Step 1: Remove the two scrolling marquees, unhide the static summary card**
 
 Find the `{/* Districts Display - Responsive Container */}` div. It currently contains a `{/* Mobile Compact Description */}` block wrapped in `md:hidden`, and a `{/* Desktop Marquee Layout (hidden on mobile) */}` block wrapped in `hidden md:block` containing the two gradient-edge `<Marquee>` rows. Replace the whole `<div className="relative">...</div>` (from `{/* Districts Display - Responsive Container */}` through its matching closing `</div>`) with:
 
@@ -532,14 +532,14 @@ Find the `{/* Districts Display - Responsive Container */}` div. It currently co
 
 This is the same static card that previously only rendered on mobile (`md:hidden`), now shown at every breakpoint, restyled flat (ink/graphite/crimson/border instead of amber/brand-deep gradients), replacing both scrolling `<Marquee>` rows entirely.
 
-- [ ] **Step 2: Verify**
+- [x] **Step 2: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server at desktop width: confirm the "Distributing Nationwide" section now shows the static "Nationwide Coverage" card (no scrolling district-name pills) — this is a change from before, where desktop showed the marquees and only mobile showed this card. Check mobile width: confirm the same card, matching its pre-existing mobile appearance but restyled flat.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/pages/Landing.tsx
@@ -567,20 +567,20 @@ EOF
 - Consumes: nothing new.
 - Produces: nothing new — cleanup only.
 
-- [ ] **Step 1: Confirm no leftover "TEMPORARY" markers**
+- [x] **Step 1: Confirm no leftover "TEMPORARY" markers**
 
 Run: `grep -n "TEMPORARY" src/pages/Landing.tsx` — expected: no matches (Task 1 already replaced the whole hero section those comments were wrapping, so this should already be clean; this step exists to confirm rather than to make a change).
 
 If it finds a match, remove that stray comment line — it would mean a leftover fragment from the old hero wasn't fully replaced in Task 1.
 
-- [ ] **Step 2: Full-page visual pass**
+- [x] **Step 2: Full-page visual pass**
 
 Run: `npm run build`, then open the dev server and walk the whole Landing page top to bottom at both mobile and desktop widths. Confirm:
 - Hero → logo marquee → bento feature grid → product-lines grid → stats section → districts summary → embedded About section, in that order, with no leftover amber/teal/gradient/backdrop-blur styling anywhere above the embedded `<About />` (the embedded About's own styling is out of scope — that's the About page-level plan).
 - The Stats section (`CountUp` numbers) needs no code changes — it already uses `text-charcoal`/`text-slate-text`, which the Foundation plan's token retarget already recolored to ink/graphite. Confirm visually that the 4 stat numbers and labels read in ink/graphite, not the old navy/gray.
 - No console errors, no broken images, no leftover references to deleted files.
 
-- [ ] **Step 3: Commit (only if Step 1 found something to fix)**
+- [x] **Step 3: Commit (only if Step 1 found something to fix)**
 
 ```bash
 git add src/pages/Landing.tsx
