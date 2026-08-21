@@ -25,15 +25,15 @@ import ruffLogo from '../assets/images/logos/ruff_copy.png?w=300&format=webp';
 import bulletPlusLogo from '../assets/images/logos/bullet_plus.png?w=300&format=webp';
 
 // Facility images for the slideshow
-import facility1 from '../assets/images/photos/factory-1.webp';
-import facility2 from '../assets/images/photos/factory-2.webp';
-import facility3 from '../assets/images/photos/factory-3.webp';
-import facility4 from '../assets/images/photos/factory-4.webp';
-import facility5 from '../assets/images/photos/factory-5.webp';
-import facilityFront from '../assets/images/photos/front.webp';
-import warehouse1 from '../assets/images/photos/warehouse-1.webp';
-import warehouse2 from '../assets/images/photos/warehouse-2.webp';
-import warehouse3 from '../assets/images/photos/warehouse-3.webp';
+import facility1 from '../assets/images/photos/factory-1.webp?w=1600&format=webp';
+import facility2 from '../assets/images/photos/factory-2.webp?w=1600&format=webp';
+import facility3 from '../assets/images/photos/factory-3.webp?w=1600&format=webp';
+import facility4 from '../assets/images/photos/factory-4.webp?w=1600&format=webp';
+import facility5 from '../assets/images/photos/factory-5.webp?w=1600&format=webp';
+import facilityFront from '../assets/images/photos/front.webp?w=1600&format=webp';
+import warehouse1 from '../assets/images/photos/warehouse-1.webp?w=1600&format=webp';
+import warehouse2 from '../assets/images/photos/warehouse-2.webp?w=1600&format=webp';
+import warehouse3 from '../assets/images/photos/warehouse-3.webp?w=1600&format=webp';
 
 // All facility images in a single slideshow
 const facilityImages = [
