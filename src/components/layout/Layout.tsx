@@ -1,22 +1,20 @@
-import type { ReactNode } from 'react';
+import { Outlet } from 'react-router-dom';
 import { Header } from './Header';
 import { motion } from 'framer-motion';
 import GridPattern from '@/components/ui/grid-pattern';
 import { cn } from '@/lib/utils';
 import StaggeredMenu from '../StaggeredMenu';
+import { ScrollToTop } from './ScrollToTop';
 import companyLogo from '../../assets/images/logos/company_logo.png';
-
-interface LayoutProps {
-    children: ReactNode;
-}
 
 /**
  * Layout component with premium header and footer.
  * Provides consistent structure and spacing for all pages.
  */
-export function Layout({ children }: LayoutProps) {
+export function Layout() {
     return (
         <div className="min-h-screen bg-ivory relative overflow-hidden scroll-smooth">
+            <ScrollToTop />
             <GridPattern
                 width={30}
                 height={30}
@@ -55,7 +53,7 @@ export function Layout({ children }: LayoutProps) {
             <div className="h-24" />
 
             <main className="max-w-7xl mx-auto px-8 lg:px-12 flex-1">
-                {children}
+                <Outlet />
             </main>
 
             <footer className="mt-10 bg-charcoal text-white">

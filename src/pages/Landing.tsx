@@ -1,7 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import Marquee from 'react-fast-marquee';
+import * as MarqueeModule from 'react-fast-marquee';
+// react-fast-marquee's CJS bundle omits the __esModule interop flag, so under
+// SSR's Node-based module resolution the default import can end up wrapped in
+// one or more extra `.default` layers instead of resolving to the component
+// directly. Unwrap until we hit an actual function, however deep that is.
+function unwrapDefault<T>(mod: unknown): T {
+    let value = mod;
+    while (value && typeof value !== 'function' && typeof value === 'object' && 'default' in value) {
+        value = (value as { default: unknown }).default;
+    }
+    return value as T;
+}
+const Marquee = unwrapDefault<typeof MarqueeModule.default>(MarqueeModule);
 import Carousel from '../components/ui/Carousel';
 import CountUp from '../components/CountUp';
 // import { GlowingCards, GlowingCard } from '../components/lightswind/glowing-cards'; // Moved to UnifiedFeaturesSection
