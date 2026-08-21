@@ -14,8 +14,8 @@ function unwrapDefault<T>(mod: unknown): T {
     return value as T;
 }
 const Marquee = unwrapDefault<typeof MarqueeModule.default>(MarqueeModule);
-import Carousel from '../components/ui/Carousel';
 import { buttonVariants } from '../components/ui/button-variants';
+import { Card } from '../components/ui/Card';
 import CountUp from '../components/CountUp';
 import UnifiedFeaturesSection from '../components/layout/UnifiedFeaturesSection';
 import { About } from './About';
@@ -138,50 +138,45 @@ export function Landing() {
             <UnifiedFeaturesSection />
 
             {/* Product Lines Preview */}
-            <section className="py-12 md:py-24 bg-ivory w-full hidden md:block">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 w-full">
+            <section className="w-full bg-paper py-12 md:py-24">
+                <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-12">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="flex flex-col md:flex-row md:items-end md:justify-between mb-12"
+                        className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between"
                     >
                         <div>
-                            <h2 className="text-3xl md:text-4xl font-bold text-charcoal mb-4">
+                            <h2 className="mb-4 text-3xl font-bold text-ink md:text-4xl">
                                 Our Product Lines
                             </h2>
-                            <p className="text-graphite text-lg max-w-xl">
+                            <p className="max-w-xl text-lg text-graphite">
                                 Four distinct brands designed to meet specific needs
                             </p>
                         </div>
                         <Link
                             to="/products"
-                            className="mt-6 md:mt-0 inline-flex items-center gap-2 text-amber-600 font-semibold hover:text-amber-700 transition-colors"
+                            className="mt-6 inline-flex items-center gap-2 font-semibold text-ink transition-colors hover:text-crimson md:mt-0"
                         >
                             View all products
-                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                             </svg>
                         </Link>
                     </motion.div>
 
-                    {/* Product Lines Carousel */}
-                    <div className="mt-8">
-                        <Carousel
-                            items={productLines.map((line, index) => ({
-                                id: index,
-                                title: line.name,
-                                description: line.tagline,
-                                color: line.color,
-                                href: line.href,
-                                image: line.image
-                            }))}
-                            baseWidth={375}
-                            autoplay={true}
-                            autoplayDelay={4000}
-                            loop={true}
-                            round={true}
-                        />
+                    <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+                        {productLines.map((line) => (
+                            <Link key={line.name} to={line.href}>
+                                <Card className="flex h-full flex-col items-center gap-4 p-6 text-center">
+                                    <img src={line.image} alt={line.name} className="h-16 w-auto object-contain" />
+                                    <div>
+                                        <h3 className="font-bold text-ink">{line.name}</h3>
+                                        <p className="mt-1 text-sm text-graphite">{line.tagline}</p>
+                                    </div>
+                                </Card>
+                            </Link>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -382,28 +377,24 @@ const productLines = [
         name: 'Pathsala',
         tagline: 'Timeless quality for everyday writing',
         href: '/products?brand=pathsala',
-        color: '#b45309',
         image: pathsalaLogo,
     },
     {
         name: 'Puspanjali',
         tagline: 'Empowering education through quality stationery',
         href: '/products?brand=puspanjali',
-        color: '#0d9488',
         image: puspanjaliPlusLogo,
     },
     {
         name: 'Ruff',
         tagline: 'Where professionalism meets precision',
         href: '/products?brand=campus-ruff',
-        color: '#4338ca',
         image: ruffLogo,
     },
     {
         name: 'Bullet Plus',
         tagline: 'Where professionalism meets precision',
         href: '/products?brand=bullet-plus',
-        color: '#ff00ea',
         image: bulletPlusLogo,
     },
 ];
