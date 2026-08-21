@@ -1609,7 +1609,7 @@ git commit -m "feat: convert routing to vite-react-ssg RouteRecord[] with getSta
 - Modify: `package.json` (final `dev`/`build` scripts)
 
 **Interfaces:**
-- Consumes: everything from Tasks 1–9
+- Consumes: everything from Tasks 1–10
 - Produces: a working `dist/` with static HTML for all 75 routes (`/`, `/products`, `/about`, `/contact`, `/brands`, 70× `/notebooks/:slug`)
 
 - [ ] **Step 1: Set the final scripts**
