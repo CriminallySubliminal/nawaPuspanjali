@@ -3,19 +3,15 @@ import { motion } from 'framer-motion';
 import GridPattern from '@/components/ui/grid-pattern';
 import { cn } from '@/lib/utils';
 
-
-import documentSvg from '../assets/images/UIdesign/Document.svg';
-
 import termImg from '@/assets/images/logos/term.webp?w=400&format=webp'
-import team1 from '@/assets/images/test/pexels-kampus-8353841.webp?w=400&format=webp';
-import team2 from '@/assets/images/test/pexels-katerina-holmes-5905497.webp?w=400&format=webp';
-import team3 from '@/assets/images/test/pexels-max-fischer-5211470.webp?w=400&format=webp';
 
 import founderImg from '@/assets/images/team/chandra_khanal.webp?w=400&format=webp';
 import kumarImg from '@/assets/images/team/kumar_khanal.webp?w=400&format=webp';
 import kiranImg from '@/assets/images/team/kiran_kumar_khanal.webp?w=400&format=webp'
 import keshavImg from '@/assets/images/team/keshav.webp?w=400&format=webp'
 import kishorImg from '@/assets/images/team/kishor.webp?w=400&format=webp'
+
+import facility2 from '../assets/images/photos/factory-2.webp?w=1600&format=webp';
 
 import packagingImg from '@/assets/images/machines/packaging_machine.webp?w=1000&format=webp';
 import rulingImg from '@/assets/images/machines/ruling_machine.png?w=1000&format=webp';
@@ -50,11 +46,9 @@ export function About() {
                     >
 
                     <div className='flex gap-5 items-center justify-center mb-4'>
-                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-charcoal mb-8 tracking-tight leading-tight">
+                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-ink mb-8 tracking-tight leading-tight">
                             Crafting Nepal's <br className="hidden md:block" />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-amber-400">
-                                Writing Legacy
-                            </span>
+                            Writing Legacy
                         </h1>
                         <img src={termImg} alt="" className='h-50' />
                     </div>
@@ -74,11 +68,11 @@ export function About() {
                             viewport={{ once: true, margin: "-100px" }}
                             transition={{ duration: 0.7 }}
                         >
-                            <h2 className="text-3xl md:text-4xl font-bold text-charcoal mb-6">
+                            <h2 className="text-3xl md:text-4xl font-bold text-ink mb-6">
                                 Rooted in Heritage
                             </h2>
-                            <div className="space-y-6 text-lg text-slate-text leading-relaxed">
-                                <span className="font-bold text-charcoal">Nawa Puspanjali Copy Tatha Stationery Udhyog Pvt. Ltd. </span>
+                            <div className="space-y-6 text-lg text-graphite leading-relaxed">
+                                <span className="font-bold text-ink">Nawa Puspanjali Copy Tatha Stationery Udhyog Pvt. Ltd. </span>
                                 <span>
                                     began with a simple yet powerful vision: to provide Nepal with
                                     world-class stationery that honors our crafting traditions while embracing
@@ -90,25 +84,6 @@ export function About() {
                                     Every notebook that leaves our hands carries the essence of Nepalese dedication.
                                 </p>
                             </div>
-                            <div className="mt-10">
-                                <div className="flex items-center gap-4">
-                                    <div className="flex -space-x-4">
-                                        {[team1, team2, team3].map((img, i) => (
-                                            <div key={i} className={`w-12 h-12 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center text-xs font-bold text-gray-500 overflow-hidden relative`}>
-                                                <img
-                                                    src={img}
-                                                    alt={`Team member ${i + 1}`}
-                                                    className="absolute inset-0 w-full h-full object-cover"
-                                                />
-                                            </div>
-                                        ))}
-                                    </div>
-                                    <div className="text-sm">
-                                        <p className="font-handwriting text-2xl text-amber-600 font-bold">Trusted by Thousands</p>
-                                        <p className="text-slate-text font-serif">Students & Professionals across Nepal</p>
-                                    </div>
-                                </div>
-                            </div>
                         </motion.div>
 
                         <motion.div
@@ -118,21 +93,13 @@ export function About() {
                             transition={{ duration: 0.7 }}
                             className="relative"
                         >
-                            <div className="relative aspect-square lg:aspect-[4/3] rounded-2xl overflow-hidden bg-transparent border border-amber-100/50">
+                            <div className="relative aspect-square lg:aspect-[4/3] overflow-hidden rounded-[4px] border border-border">
                                 <img
-                                    src={documentSvg}
+                                    src={facility2}
+                                    alt="Manufacturing floor at the Nawa Puspanjali facility"
                                     className="absolute inset-0 w-full h-full object-cover"
                                 />
-                                {/* <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" /> */}
-
-                                {/* <div className="absolute bottom-8 left-8 right-8 bg-white/80 backdrop-blur-md p-6 rounded-xl border border-white/50 shadow-lg">
-                                    <h3 className="font-serif font-bold text-charcoal mb-1 text-xl">Jyamire, Chitwan, Nepal</h3>
-                                    <p className="text-sm text-slate-text">Our central hub for design and manufacturing, connecting creativity across the diverse landscapes of Nepal.</p>
-                                </div> */}
                             </div>
-
-                            <div className="absolute -top-10 -right-10 w-40 h-40 bg-amber-400/10 rounded-full blur-2xl -z-10" />
-                            <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-teal-400/10 rounded-full blur-2xl -z-10" />
                         </motion.div>
                     </div>
                 </div>

@@ -112,7 +112,9 @@ Find the whole "Section 1: Our Story" block, from `{/* Section 1: Our Story (Tex
             </section>
 ```
 
-This drops the "Trusted by Thousands" stock-photo avatar stack entirely (redundant with the real Leadership section below, per the approved spec) and replaces the decorative `documentSvg` box with a real facility photo. The `documentSvg` import becomes unused by this file after this step — leave the import in place for now, Task 2 also touches imports and Step 5 of this plan does a final dead-import sweep across the whole file.
+This drops the "Trusted by Thousands" stock-photo avatar stack entirely (redundant with the real Leadership section below, per the approved spec) and replaces the decorative `documentSvg` box with a real facility photo.
+
+**Correction found during execution:** this task originally deferred removing the now-dead `documentSvg`/`team1`/`team2`/`team3` imports to Task 5's sweep. That doesn't work — same as the Landing plan's `distributionDistricts` issue, this project's `noUnusedLocals` tsconfig setting fails the build (`TS6133`) on unused top-level imports immediately, not just at lint time. Remove all four imports in this task, not Task 5.
 
 - [ ] **Step 3: Add the `facility2` import**
 
@@ -617,13 +619,9 @@ Replace with:
 import { buttonVariants } from '../components/ui/button-variants';
 ```
 
-- [ ] **Step 3: Sweep for dead imports and leftover retired-font classes**
+- [ ] **Step 3: Sweep for leftover retired-font classes and stock colors**
 
-Run: `grep -n "documentSvg" src/pages/About.tsx` — Task 1 removed its only usage, so this should show only the import line. Delete that import line:
-
-```tsx
-import documentSvg from '../assets/images/UIdesign/Document.svg';
-```
+(Task 1 already removed the `documentSvg`/`team1`/`team2`/`team3` imports, once it turned out that had to happen immediately rather than being deferred here — see that task's correction note.)
 
 Run: `grep -n "font-serif\|font-handwriting\|italic" src/pages/About.tsx` — expect no matches. If anything remains, it's a spot this plan's tasks didn't fully cover — remove the class there too before continuing (every `font-serif`/`font-handwriting` usage must go, since both fonts are deleted from the codebase entirely; leaving the class would silently fall back to the next font in the stack rather than erroring).
 
