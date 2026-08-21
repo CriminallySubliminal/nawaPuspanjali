@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Marquee from 'react-fast-marquee';
 import Carousel from '../components/ui/Carousel';
 import CountUp from '../components/CountUp';
-import { NotebookService } from '../services/notebooks.service';
-import type { Notebook } from '../types';
 // import { GlowingCards, GlowingCard } from '../components/lightswind/glowing-cards'; // Moved to UnifiedFeaturesSection
 import UnifiedFeaturesSection from '../components/layout/UnifiedFeaturesSection';
 import { About } from './About';
@@ -43,8 +41,6 @@ const facilityImages = [
  * Modern landing page with animated hero and feature sections.
  */
 export function Landing() {
-    const navigate = useNavigate();
-    const [brandedProducts, setBrandedProducts] = useState<Notebook[]>([]);
     const [currentSlide, setCurrentSlide] = useState(0);
 
     // Auto-advance slideshows (staggered timers)
@@ -54,44 +50,6 @@ export function Landing() {
         return () => { clearInterval(t1); };
     }, []);
 
-    useEffect(() => {
-        const fetchBrandedProducts = async () => {
-            const res = await NotebookService.getNotebooks({});
-            if (res.success && res.data) {
-                // Get one item per brand
-                const brandMap = new Map<number, Notebook>();
-                res.data.forEach(notebook => {
-                    const brandId = notebook.brand?.id || (notebook.brand as unknown as number);
-                    if (!brandMap.has(brandId)) {
-                        brandMap.set(brandId, notebook);
-                    }
-                });
-                setBrandedProducts(Array.from(brandMap.values()));
-            }
-        };
-        fetchBrandedProducts();
-    }, []);
-
-    const sliderItems = brandedProducts.map(product => ({
-        id: product.id,
-        url: product.image,
-        title: product.name,
-        alt: product.name,
-        onClick: () => {
-            const params = new URLSearchParams();
-            if (product.brand) {
-                params.append('brand', product.brand.slug);
-            }
-            if (product.notebook_type) {
-                params.append('notebook_type', product.notebook_type.slug);
-            }
-            // If we have variants, we can also set the first size
-            if (product.available_sizes && product.available_sizes.length > 0) {
-                params.append('size', product.available_sizes[0].slug);
-            }
-            navigate(`/products?${params.toString()}`);
-        }
-    }));
     return (
         <div>
             {/* ===== TEMPORARY HERO SECTION (Testing) ===== */}
