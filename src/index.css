@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
 @plugin 'lightswind/plugin';
 @import "tw-animate-css";
 
@@ -13,49 +12,10 @@
 }
 
 @font-face {
-  font-family: 'Tourmaline';
-  src: url('./assets/fonts/Tourmaline/Tourmaline-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-}
-
-@font-face {
   font-family: 'Ananda';
   src: url('./assets/fonts/Ananda/Ananda Lipi Bold Bt.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
-}
-
-
-
-/* ... existing code ... */
-
-@font-face {
-  font-family: 'Crimson Text';
-  src: url('./assets/fonts/Crimson_Text/CrimsonText-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Crimson Text';
-  src: url('./assets/fonts/Crimson_Text/CrimsonText-SemiBold.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Crimson Text';
-  src: url('./assets/fonts/Crimson_Text/CrimsonText-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Crimson Text';
-  src: url('./assets/fonts/Crimson_Text/CrimsonText-Italic.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
 }
 
 /* Enhanced color system - High-Contrast Vibrant Palette (Night Owl Inspired) */
@@ -67,35 +27,33 @@
      #ff9f1c (Orange Peel - Warm Detail)
   */
 :root {
-  /* Neutral base */
+  /* Neutral base — retargeted to the approved Modern Industrial palette */
   --ivory: #fdfffc;
-  --warm-gray: #f1f5f9;
-  --warm-gray-dark: #cbd5e1;
-  --slate-100: #f8fafc;
-  --slate-200: #e2e8f0;
+  --warm-gray: #e2e2e2;
+  --warm-gray-dark: #e2e2e2;
+  --slate-100: #f7f7f5;
+  --slate-200: #e2e2e2;
 
   /* Text hierarchy */
-  --charcoal: #011627;
-  --charcoal-light: #0d2a42;
-  --graphite: #2ec4b6;
-  --slate-text: #475569;
+  --charcoal: #14181d;
+  --charcoal-light: #262c34;
+  --graphite: #4a5560;
+  --slate-text: #4a5560;
 
-  /* Primary accent (amber) -> Mapped to Rose (High Contrast) */
-  --amber-400: #ff9f1c;
-  --amber-500: #e71d36;
-  --amber-600: #c1121f;
-  --amber-700: #780001;
+  /* Primary accent — one accent color only, "Crimson" (was mapped to Rose #e71d36) */
+  --amber-400: #b3122b;
+  --amber-500: #b3122b;
+  --amber-600: #8f0e22;
+  --amber-700: #8f0e22;
 
-  /* Secondary accent (teal) -> Mapped to Tiffany Blue */
-  --teal-400: #2ec4b6;
-  --teal-500: #2ec4b6;
-  --teal-600: #24998d;
-  --teal-700: #1a7067;
-
-  /* Tertiary (indigo) -> Mapped to Orange Peel */
-  --indigo-500: #ff9f1c;
-  --indigo-600: #e68a00;
-  --indigo-700: #cc7a00;
+  /* Secondary/tertiary accents — retired, folded into ink/graphite */
+  --teal-400: #4a5560;
+  --teal-500: #4a5560;
+  --teal-600: #4a5560;
+  --teal-700: #14181d;
+  --indigo-500: #b3122b;
+  --indigo-600: #8f0e22;
+  --indigo-700: #8f0e22;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -112,7 +70,7 @@
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
+  --border: #e2e2e2;
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -131,51 +89,58 @@
 }
 
 @theme {
-  /* New Variable Mappings for Tailwind */
+  /* Legacy aliases — retargeted so existing Tailwind classes across every
+     page (text-charcoal, bg-amber-500, text-graphite, border-warm-gray-dark,
+     etc.) resolve to the new palette immediately. Page-level redesign plans
+     migrate call sites to the canonical names below over time; these aliases
+     stay until no page references them. */
   --color-ivory: var(--ivory);
   --color-warm-gray: var(--warm-gray);
   --color-warm-gray-dark: var(--warm-gray-dark);
 
-  /* Text colors re-mapped */
   --color-charcoal: var(--charcoal);
   --color-charcoal-light: var(--charcoal-light);
   --color-graphite: var(--graphite);
   --color-slate-text: var(--slate-text);
 
-  /* Primary (mapped to Rose & Teal) */
   --color-amber-400: var(--amber-400);
   --color-amber-500: var(--amber-500);
   --color-amber-600: var(--amber-600);
   --color-amber-700: var(--amber-700);
 
-  /* Secondary */
   --color-teal-400: var(--teal-400);
   --color-teal-500: var(--teal-500);
   --color-teal-600: var(--teal-600);
   --color-teal-700: var(--teal-700);
 
-  /* Tertiary */
   --color-indigo-500: var(--indigo-500);
   --color-indigo-600: var(--indigo-600);
   --color-indigo-700: var(--indigo-700);
 
-  /* Helper vars containing raw palette for direct use if needed */
-  --color-brand-darkest: #011627;
-  --color-brand-deep: #e71d36;
-  --color-brand-mid: #ff9f1c;
-  --color-brand-light: #2ec4b6;
+  --color-brand-darkest: #14181d;
+  --color-brand-deep: #b3122b;
+  --color-brand-mid: #b3122b;
+  --color-brand-light: #4a5560;
   --color-brand-lightest: #fdfffc;
 
-  /* Legacy compatibility */
   --color-paper-white: #fdfffc;
   --color-paper-cream: #fdfffc;
-  --color-ink-blue: #011627;
-  --color-forest-green: #2ec4b6;
+  --color-ink-blue: #14181d;
+  --color-forest-green: #4a5560;
 
-  --font-sans: 'Moderustic', 'Crimson Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Crimson Text', Georgia, serif;
-  --font-handwriting: 'Caveat', cursive;
-  --font-tourmaline: 'Tourmaline', sans-serif;
+  /* Canonical Modern Industrial tokens — use these names in all new or
+     rebuilt code (Button, Card, and every page-level redesign task).
+     Graphite doesn't need a separate entry here: --color-graphite is
+     already declared above with the correct value, so text-graphite/
+     bg-graphite are the canonical graphite utilities too. */
+  --color-ink: #14181d;
+  --color-ink-light: #262c34;
+  --color-crimson: #b3122b;
+  --color-crimson-dark: #8f0e22;
+  --color-surface: #f7f7f5;
+  --color-paper: #fdfffc;
+
+  --font-sans: 'Moderustic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-ananda: 'Ananda', sans-serif;
 }
 
