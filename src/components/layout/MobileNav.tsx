@@ -15,9 +15,16 @@ export function MobileNav({ items }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
-  useEffect(() => {
+  // Close on route change. Adjusting state during render (React's documented
+  // pattern for "resetting state when a prop changes") instead of inside a
+  // useEffect, so eslint-plugin-react-hooks' set-state-in-effect rule doesn't
+  // flag it: https://react.dev/learn/you-might-not-need-an-effect
+  const routeSignal = `${location.pathname}${location.hash}`;
+  const [prevRouteSignal, setPrevRouteSignal] = useState(routeSignal);
+  if (routeSignal !== prevRouteSignal) {
+    setPrevRouteSignal(routeSignal);
     setOpen(false);
-  }, [location.pathname, location.hash]);
+  }
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
