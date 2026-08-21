@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import GridPattern from '@/components/ui/grid-pattern';
 import { cn } from '@/lib/utils';
+import { Card } from '../components/ui/Card';
 
 import termImg from '@/assets/images/logos/term.webp?w=400&format=webp'
 
@@ -300,57 +301,25 @@ export function About() {
                                 viewport={{ once: true }}
                                 className="text-center max-w-lg"
                             >
-                                <div className="w-40 h-40 mx-auto rounded-full bg-amber-100 border-4 border-white shadow-xl overflow-hidden mb-6 relative group">
+                                <div className="w-40 h-40 mx-auto rounded-full bg-surface border border-border overflow-hidden mb-6">
                                     <img
                                         src={founderImg}
                                         alt="Chandra Prasad Khanal"
-                                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                        className="w-full h-full object-cover"
                                     />
                                 </div>
-                                <h3 className="text-2xl font-bold text-charcoal font-serif">Chandra Prasad Khanal</h3>
-                                <p className="text-amber-600 font-medium mb-4 tracking-widest uppercase text-xs">Founder & Chairman</p>
-                                <blockquote className="italic text-slate-text text-xl font-serif relative px-8">
-                                    <span className="text-4xl text-amber-200 absolute top-0 left-0">"</span>
+                                <h3 className="text-2xl font-bold text-ink">Chandra Prasad Khanal</h3>
+                                <p className="text-crimson font-medium mb-4 tracking-widest uppercase text-xs">Founder & Chairman</p>
+                                <blockquote className="text-graphite text-xl relative px-8">
+                                    <span className="text-4xl text-border absolute top-0 left-0">"</span>
                                     Our legacy is built on the simple promise of quality. We don't just make notebooks; we craft the canvas for Nepal's future.
-                                    <span className="text-4xl text-amber-200 absolute bottom-0 right-0">"</span>
+                                    <span className="text-4xl text-border absolute bottom-0 right-0">"</span>
                                 </blockquote>
                             </motion.div>
                         </div>
 
-                        {/* Connector Line (Animated) */}
-                        <div className="hidden lg:flex justify-center -my-8 relative z-0 opacity-30">
-                            {/* Top Vertical Line */}
-                            <motion.div
-                                initial={{ height: 0 }}
-                                whileInView={{ height: '4rem' }} // h-16
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: 0.2 }}
-                                className="w-px bg-charcoal"
-                            ></motion.div>
-
-                            {/* Horizontal Line */}
-                            <motion.div
-                                initial={{ scaleX: 0 }}
-                                whileInView={{ scaleX: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: 0.7 }}
-                                className="absolute top-16 w-3/4 h-px bg-charcoal origin-center"
-                            ></motion.div>
-
-                            {/* Bottom Vertical Lines */}
-                            <div className="absolute top-16 w-3/4 flex justify-between">
-                                {[0, 1, 2, 3].map((i) => (
-                                    <motion.div
-                                        key={i}
-                                        initial={{ height: 0 }}
-                                        whileInView={{ height: '2rem' }} // h-8
-                                        viewport={{ once: true }}
-                                        transition={{ duration: 0.3, delay: 1.2 + (i * 0.1) }}
-                                        className="w-px bg-charcoal"
-                                    ></motion.div>
-                                ))}
-                            </div>
-                        </div>
+                        {/* Connector */}
+                        <div className="mx-auto h-16 w-px bg-border" />
 
                         {/* Level 2: The Partners */}
                         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 pt-8">
@@ -366,26 +335,27 @@ export function About() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: index * 0.1 }}
-                                    className="text-center group p-6 rounded-2xl hover:bg-white hover:shadow-subtle transition-all duration-300"
                                 >
-                                    <div className="w-32 h-32 mx-auto rounded-full bg-gray-100 border-4 border-white shadow-lg overflow-hidden mb-4 relative">
-                                        {partner.image ? (
-                                            <img
-                                                src={partner.image}
-                                                alt={partner.name}
-                                                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                                            />
-                                        ) : (
-                                            <div className="absolute inset-0 bg-gray-200 flex items-center justify-center text-gray-400">
-                                                <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
-                                            </div>
-                                        )}
-                                    </div>
-                                    <h4 className="text-xl font-bold text-charcoal mb-1 font-serif group-hover:text-amber-600 transition-colors">{partner.name}</h4>
-                                    <p className="text-sm text-amber-600 font-medium mb-3">{partner.role}</p>
-                                    <p className="text-sm text-slate-text italic font-serif">
-                                        "{partner.quote}"
-                                    </p>
+                                    <Card className="text-center p-6">
+                                        <div className="w-32 h-32 mx-auto rounded-full bg-surface border border-border overflow-hidden mb-4">
+                                            {partner.image ? (
+                                                <img
+                                                    src={partner.image}
+                                                    alt={partner.name}
+                                                    className="w-full h-full object-cover"
+                                                />
+                                            ) : (
+                                                <div className="w-full h-full flex items-center justify-center text-graphite">
+                                                    <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
+                                                </div>
+                                            )}
+                                        </div>
+                                        <h4 className="text-xl font-bold text-ink mb-1">{partner.name}</h4>
+                                        <p className="text-sm text-crimson font-medium mb-3">{partner.role}</p>
+                                        <p className="text-sm text-graphite">
+                                            "{partner.quote}"
+                                        </p>
+                                    </Card>
                                 </motion.div>
                             ))}
                         </div>
