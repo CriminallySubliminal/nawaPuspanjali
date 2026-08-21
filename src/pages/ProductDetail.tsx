@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { getProductBySlug, brands, sizes as allSizeSpecs, rulings as allRulingSpecs, type SizeSpec } from '../data/catalog';
 import { getCoverImage } from '../data/covers';
 import { EmptyState } from '../components/ui/EmptyState';
+import { buttonVariants } from '../components/ui/button-variants';
 
 import twoLinedImg from '../assets/images/rulings/2-Lined.png?w=800&format=webp';
 import fourLinedImg from '../assets/images/rulings/4-Lined.png?w=800&format=webp';
@@ -16,7 +17,7 @@ function SizeBadgeWithPopover({ size }: { size: SizeSpec }) {
     const [isHovered, setIsHovered] = useState(false);
     return (
         <div className="relative" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
-            <span className="text-sm font-bold text-charcoal bg-ivory px-3 py-1 rounded-lg border border-warm-gray-dark/20 shadow-sm cursor-help block">
+            <span className="text-sm font-bold text-ink bg-paper px-3 py-1 rounded-[4px] border border-border cursor-help block">
                 {size.name}
             </span>
             <AnimatePresence>
@@ -78,8 +79,8 @@ export function ProductDetail() {
     };
 
     return (
-        <div className="min-h-screen bg-ivory">
-            <section className="py-8 bg-white border-b border-warm-gray">
+        <div className="min-h-screen bg-paper">
+            <section className="py-8 bg-paper border-b border-border">
                 <div className="max-w-7xl mx-auto px-8 lg:px-12">
                     <nav className="text-sm text-graphite" aria-label="Breadcrumb">
                         <Link to="/" className="hover:text-charcoal transition-colors">Home</Link>
@@ -103,7 +104,7 @@ export function ProductDetail() {
                             className="flex items-start justify-center lg:sticky lg:top-8"
                         >
                             <div className="relative w-full max-w-xs lg:max-w-sm">
-                                <div className="aspect-[3/4] rounded-2xl overflow-hidden">
+                                <div className="aspect-[3/4] overflow-hidden rounded-[4px] border border-border">
                                     <picture>
                                         {Object.entries(cover.sources).map(([format, srcset]) => (
                                             <source key={format} srcSet={srcset} type={format} />
@@ -122,7 +123,7 @@ export function ProductDetail() {
 
                         <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
                             <div className="mb-6">
-                                <span className="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
+                                <span className="inline-block bg-surface text-ink text-xs font-bold px-4 py-1.5 rounded-[4px] uppercase tracking-widest mb-4">
                                     {brand?.name}
                                 </span>
                                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-charcoal leading-tight whitespace-nowrap overflow-hidden text-ellipsis">{product.name}</h1>
@@ -148,11 +149,10 @@ export function ProductDetail() {
                                         </span>
                                         <button
                                             onClick={scrollToRulings}
-                                            className="relative ml-1 w-6 h-6 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold hover:bg-amber-200 transition-colors cursor-pointer flex-shrink-0"
+                                            className="ml-1 w-6 h-6 rounded-[4px] bg-surface text-ink flex items-center justify-center text-xs font-bold hover:bg-border transition-colors cursor-pointer flex-shrink-0"
                                             title="View ruling samples" aria-label="View ruling samples"
                                         >
-                                            <span className="relative z-10">i</span>
-                                            <span className="absolute inset-0 rounded-full bg-red-800/50 animate-[ripple_2s_ease-out_infinite]" />
+                                            i
                                         </button>
                                     </div>
                                     <div className="flex items-center gap-3">
@@ -163,16 +163,13 @@ export function ProductDetail() {
                                     <div className="flex items-center gap-3">
                                         <span className="text-sm font-semibold text-charcoal/60 uppercase tracking-wide min-w-[130px]">Price</span>
                                         <span className="text-sm text-charcoal/40">:</span>
-                                        <span className="text-base font-bold text-amber-700">MRP Rs. {product.mrp}</span>
+                                        <span className="text-base font-bold text-crimson">MRP Rs. {product.mrp}</span>
                                     </div>
                                 </div>
                             </div>
 
                             <div className="flex flex-col gap-3 mt-35">
-                                <Link
-                                    to="/contact"
-                                    className="inline-flex items-center justify-center gap-3 bg-charcoal text-white py-3.5 rounded-xl font-bold hover:bg-charcoal-light transition-all shadow-medium"
-                                >
+                                <Link to="/contact" className={buttonVariants({ variant: 'primary' })}>
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                                     </svg>
@@ -211,20 +208,20 @@ export function ProductDetail() {
                                         key={ruling.slug}
                                         initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
                                         transition={{ duration: 0.5, delay: idx * 0.1 }}
-                                        className="group bg-white rounded-2xl p-3 overflow-hidden border border-warm-gray-dark/10 hover:shadow-heavy transition-all duration-500"
+                                        className="rounded-[4px] border border-border bg-paper p-3 overflow-hidden transition-colors duration-200 hover:border-ink"
                                     >
                                         <div
-                                            className="aspect-square w-full overflow-hidden bg-ivory/30 rounded-xl cursor-pointer"
+                                            className="aspect-square w-full overflow-hidden rounded-[4px] bg-surface cursor-pointer"
                                             onClick={() => setSelectedRuling({ name: ruling.name, image: rulingImage })}
                                         >
                                             <img
                                                 src={rulingImage}
                                                 alt={`${ruling.name} ruling`}
-                                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                                className="w-full h-full object-cover"
                                             />
                                         </div>
                                         <div className="py-3 text-center">
-                                            <h3 className="text-sm font-bold text-charcoal">{ruling.name}</h3>
+                                            <h3 className="text-sm font-bold text-ink">{ruling.name}</h3>
                                         </div>
                                     </motion.div>
                                 );
@@ -238,17 +235,17 @@ export function ProductDetail() {
                 {selectedRuling && (
                     <motion.div
                         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/90 backdrop-blur-sm"
+                        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/90"
                         onClick={() => setSelectedRuling(null)}
                     >
                         <motion.div
                             initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }}
-                            className="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl"
+                            className="relative max-w-4xl w-full bg-paper rounded-[4px] overflow-hidden border border-border"
                             onClick={(e) => e.stopPropagation()}
                         >
                             <button
                                 onClick={() => setSelectedRuling(null)}
-                                className="absolute top-4 right-4 p-2 bg-charcoal/10 hover:bg-charcoal/20 rounded-full transition-colors z-10"
+                                className="absolute top-4 right-4 p-2 bg-ink/10 hover:bg-ink/20 rounded-[4px] transition-colors z-10"
                             >
                                 <svg className="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -257,7 +254,7 @@ export function ProductDetail() {
                             <div className="aspect-square w-full bg-white">
                                 <img src={selectedRuling.image} alt={selectedRuling.name} className="w-full h-full object-contain" />
                             </div>
-                            <div className="p-6 bg-white border-t border-warm-gray flex justify-between items-center">
+                            <div className="p-6 bg-paper border-t border-border flex justify-between items-center">
                                 <h3 className="text-xl font-bold text-charcoal">{selectedRuling.name}</h3>
                                 <div className="text-graphite text-sm font-medium">Full Resolution View</div>
                             </div>
