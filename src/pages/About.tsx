@@ -4,7 +4,6 @@ import GridPattern from '@/components/ui/grid-pattern';
 import { cn } from '@/lib/utils';
 
 
-import frontPhoto from '@/assets/images/photos/front.webp';
 import documentSvg from '../assets/images/UIdesign/Document.svg';
 
 import termImg from '@/assets/images/logos/term.webp'

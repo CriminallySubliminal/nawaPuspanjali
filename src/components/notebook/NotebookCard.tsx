@@ -1,11 +1,10 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { useQueryClient } from '@tanstack/react-query';
-import { NotebookService } from '../../services/notebooks.service';
-import type { Notebook } from '../../types';
+import type { Product } from '../../data/catalog';
+import { getCoverImage } from '../../data/covers';
 
 interface NotebookCardProps {
-    notebook: Notebook;
+    notebook: Product;
     index?: number;
     variant?: 'default' | 'compact';
 }
@@ -16,18 +15,7 @@ interface NotebookCardProps {
  */
 export function NotebookCard({ notebook, index = 0, variant = 'default' }: NotebookCardProps) {
     const isCompact = variant === 'compact';
-    const queryClient = useQueryClient();
-
-    const prefetchNotebook = () => {
-        queryClient.prefetchQuery({
-            queryKey: ['notebook', notebook.slug],
-            queryFn: async () => {
-                const res = await NotebookService.getNotebookBySlug(notebook.slug);
-                if (!res.success) throw new Error(res.message || 'Failed to prefetch notebook');
-                return res.data;
-            }
-        });
-    };
+    const cover = getCoverImage(notebook.slug);
 
     return (
         <motion.article
@@ -38,29 +26,23 @@ export function NotebookCard({ notebook, index = 0, variant = 'default' }: Noteb
         >
             <Link
                 to={`/notebooks/${notebook.slug}`}
-                state={{ notebookId: notebook.id }}
-                onMouseEnter={prefetchNotebook}
                 className={`block bg-white rounded-lg overflow-hidden border border-warm-gray-dark/20 shadow-subtle hover:shadow-heavy transition-all duration-300 transform group-hover:-translate-y-1 h-full flex flex-col ${isCompact ? 'p-1' : ''}`}
             >
                 {/* Cover image container */}
                 <div className={`relative overflow-hidden bg-warm-gray/30 rounded-md ${isCompact ? 'aspect-[3/4]' : 'aspect-[4/5]'}`}>
-                    <motion.img
-                        src={notebook.image ? `${notebook.image}?t=${Date.now()}` : '/placeholder-notebook.jpg'}
-                        alt={notebook.name}
-                        className="absolute inset-0 w-full h-full object-cover"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.3 }}
-                    />
-
-                    {/* Brand/Type Badge - Hidden in compact */}
-                    {/* {!isCompact && (
-                        <div className="absolute top-2.5 left-2.5">
-                            <span className="inline-block bg-charcoal/80 backdrop-blur-sm text-white text-[9px] uppercase tracking-wider font-bold px-2 py-1 rounded-md shadow-sm">
-                                {notebook.brand.name} • {notebook.notebook_type.name}
-                            </span>
-                        </div>
-                    )} */}
+                    <picture>
+                        {Object.entries(cover.sources).map(([format, srcset]) => (
+                            <source key={format} srcSet={srcset} type={format} />
+                        ))}
+                        <img
+                            src={cover.img.src}
+                            width={cover.img.w}
+                            height={cover.img.h}
+                            alt={notebook.name}
+                            loading="lazy"
+                            className="absolute inset-0 w-full h-full object-cover"
+                        />
+                    </picture>
                 </div>
 
                 {/* Info */}
@@ -72,16 +54,11 @@ export function NotebookCard({ notebook, index = 0, variant = 'default' }: Noteb
 
                         {!isCompact && (
                             <div className="flex flex-wrap gap-1.5 mb-3">
-                                {notebook.available_sizes?.slice(0, 4).map(size => (
-                                    <span key={size.id} className="text-[9px] text-md tracking-tight font-semibold bg-ivory px-2 py-1 rounded-md text-graphite border border-warm-gray-dark/30 shadow-sm">
-                                        {size.name}
+                                {notebook.sizes.slice(0, 4).map(sizeSlug => (
+                                    <span key={sizeSlug} className="text-[9px] text-md tracking-tight font-semibold bg-ivory px-2 py-1 rounded-md text-graphite border border-warm-gray-dark/30 shadow-sm">
+                                        {sizeSlug}
                                     </span>
                                 ))}
-                                {/* {notebook.available_sizes?.length > 2 && (
-                                    <span className="text-[9px] text-sm tracking-tight font-bold bg-ivory px-2 py-1 rounded-md text-graphite border border-warm-gray-dark/30 shadow-sm">
-                                        +{notebook.available_sizes.length - 2}
-                                    </span>
-                                )} */}
                             </div>
                         )}
                     </div>
