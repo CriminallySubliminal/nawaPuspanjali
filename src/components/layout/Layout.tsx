@@ -5,7 +5,7 @@ import GridPattern from '@/components/ui/grid-pattern';
 import { cn } from '@/lib/utils';
 import StaggeredMenu from '../StaggeredMenu';
 import { ScrollToTop } from './ScrollToTop';
-import companyLogo from '../../assets/images/logos/company_logo.png';
+import companyLogo from '../../assets/images/logos/company_logo.png?w=300&format=webp';
 
 /**
  * Layout component with premium header and footer.

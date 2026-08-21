@@ -5,10 +5,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { products, brands, types, sizes as allSizeSpecs } from '../data/catalog';
 import { EmptyState } from '../components/ui/EmptyState';
 import { NotebookCard } from '../components/notebook/NotebookCard';
-import pathsalaLogo from '../assets/images/logos/pathsala.png';
-import puspanjaliPlusLogo from '../assets/images/logos/puspanjali.png';
-import ruffLogo from '../assets/images/logos/ruff_copy.png';
-import bulletPlusLogo from '../assets/images/logos/bullet_plus.png';
+import pathsalaLogo from '../assets/images/logos/pathsala.png?w=300&format=webp';
+import puspanjaliPlusLogo from '../assets/images/logos/puspanjali.png?w=300&format=webp';
+import ruffLogo from '../assets/images/logos/ruff_copy.png?w=300&format=webp';
+import bulletPlusLogo from '../assets/images/logos/bullet_plus.png?w=300&format=webp';
 
 /**
  * Unified Products page - Consolidated browsing experience for notebooks.

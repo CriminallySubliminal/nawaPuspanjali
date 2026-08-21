@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import companyLogo from '../../assets/images/logos/company_logo.png';
+import companyLogo from '../../assets/images/logos/company_logo.png?w=300&format=webp';
 
 /**
  * Premium sticky navbar with glassmorphism effect.
