@@ -1,6 +1,6 @@
 # Visual Redesign — Products Page Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Rebuild `src/pages/Products.tsx`'s filter UI from a horizontal-scroll brand-pill row + glassmorphic type/size panel into a single persistent filter panel (sidebar on desktop, slide-in sheet on mobile), unify the results grid to one consistent layout, and restyle `NotebookCard.tsx` to match the flat-bordered card system.
 
@@ -32,7 +32,7 @@ Copied verbatim from the design spec and what Foundation/Landing actually produc
 - Consumes: `Brand`, `NotebookType`, `SizeSpec` types from `../../data/catalog` (in `FilterPanel.tsx`); `cn` from `../../lib/utils`; `NotebookCard` (existing import, unchanged signature until Task 2).
 - Produces: `FilterPanel` — props `{ brands: Brand[]; selectedBrandSlug: string | null; onSelectBrand: (slug: string) => void; availableTypes: NotebookType[]; selectedTypeSlug: string | null; onSelectType: (slug: string) => void; availableSizes: SizeSpec[]; selectedSizeSlug: string | null; onSelectSize: (slug: string) => void }` — exported from `src/components/notebook/FilterPanel.tsx`, consumed twice by `Products.tsx` (once in the desktop sidebar, once in the mobile sheet) with the same props both times.
 
-- [ ] **Step 1: Write `FilterPanel.tsx`**
+- [x] **Step 1: Write `FilterPanel.tsx`**
 
 ```tsx
 import { cn } from '../../lib/utils';
@@ -131,7 +131,7 @@ export function FilterPanel({
 export default FilterPanel;
 ```
 
-- [ ] **Step 2: Add state and imports to `Products.tsx`**
+- [x] **Step 2: Add state and imports to `Products.tsx`**
 
 Near the top of `src/pages/Products.tsx`, alongside the existing `useState` calls for `selectedBrandSlug`/`selectedTypeSlug`/`selectedSizeSlug`, add:
 
@@ -146,7 +146,7 @@ import { FilterPanel } from '../components/notebook/FilterPanel';
 import { buttonVariants } from '../components/ui/button-variants';
 ```
 
-- [ ] **Step 3: Replace the filter section and the results grid together**
+- [x] **Step 3: Replace the filter section and the results grid together**
 
 Find the block starting at `<div className="flex flex-col gap-10">` (the container currently holding the scroll-arrow brand row, the selected-brand logo, and the glassmorphic filter panel) and continue through the sibling `<div className="mt-8">...</div>` block right after it (the results grid: `AnimatePresence`, the desktop-only grid, the mobile horizontal-scroll-snap strip, and the empty state) — these two sibling `<div>`s together are everything between the page's `<h1>` breadcrumb section and the closing tags of the outer `<section>`. Replace both, together, with:
 
@@ -253,7 +253,7 @@ Find the block starting at `<div className="flex flex-col gap-10">` (the contain
 
 This is a single self-contained replacement: a `[240px_1fr]` grid with the desktop sidebar and mobile sheet in the first slot, and the selected-brand heading plus results grid in the second. The results now render as one consistent 2/3/4-column grid at every breakpoint instead of a separate desktop grid and mobile horizontal-scroll-snap strip with `NotebookCard`'s `variant="compact"` — every card now renders as the default variant. The large centered brand-logo image is gone, replaced by the plain-text `<h2>`.
 
-- [ ] **Step 4: Update the page's outer heading section**
+- [x] **Step 4: Update the page's outer heading section**
 
 Find the breadcrumb/heading `<section>` near the top of the component (`<section className="bg-white border-b border-warm-gray py-8">`). Update its classes to the new tokens:
 
@@ -269,7 +269,7 @@ And inside it, the `<h1>`:
 
 (Leave the breadcrumb `<nav>` itself as-is — its `text-graphite`/`text-charcoal` classes already resolve to the correct colors via the Foundation token retarget.)
 
-- [ ] **Step 5: Remove the now-dead scroll-arrow state, logic, and imports**
+- [x] **Step 5: Remove the now-dead scroll-arrow state, logic, and imports**
 
 Delete these, all now unused since the horizontal-scroll brand row and the mobile native `<select>` dropdowns are both gone:
 - `const scrollContainerRef = useRef<HTMLDivElement>(null);`
@@ -294,14 +294,14 @@ to:
 import { useState, useEffect, useMemo } from 'react';
 ```
 
-- [ ] **Step 6: Verify**
+- [x] **Step 6: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server at desktop width: confirm a left sidebar with Brand/Type/Size filter groups (flat, sharp-cornered, ink-filled when selected), and clicking a brand/type/size updates the URL query params and the results grid. At mobile width: confirm the sidebar is hidden, a "Filters" button opens a slide-in sheet containing the same three filter groups, and the results render as a 2-column grid (not a horizontal scroll strip).
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add src/pages/Products.tsx src/components/notebook/FilterPanel.tsx
@@ -333,7 +333,7 @@ EOF
 - Consumes: `Card` from `../ui/Card` (new import).
 - Produces: no signature change — `NotebookCard` keeps its existing `{ notebook, index, variant }` props (the `variant="compact"` prop still exists in the type for now since it's optional and unused rather than a breaking API change, but nothing calls it with `variant="compact"` anymore after Task 1).
 
-- [ ] **Step 1: Rewrite the card markup**
+- [x] **Step 1: Rewrite the card markup**
 
 Replace the whole `<Link>` block's className logic and structure. Find:
 
@@ -373,20 +373,20 @@ Replace with:
 
 (Drops the rotate-on-hover animation on the arrow icon and the `-translate-y-1` hover-lift on the whole card, both inconsistent with "no hover-lift... a border-color change on hover is enough" — `Card` already provides `hover:border-ink`.)
 
-- [ ] **Step 2: Add the import**
+- [x] **Step 2: Add the import**
 
 ```tsx
 import { Card } from '../ui/Card';
 ```
 
-- [ ] **Step 3: Verify**
+- [x] **Step 3: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server at the Products page: confirm each card has a flat 1px border (no shadow), sharp corners, and on hover the border darkens to ink with no vertical lift and no rotating arrow.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/notebook/NotebookCard.tsx
