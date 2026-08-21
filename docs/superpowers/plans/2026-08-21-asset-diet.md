@@ -703,6 +703,10 @@ No code changes in this task — nothing to commit unless Step 3 surfaces a fix,
 
 ---
 
+## Execution Notes (added after running the plan)
+
+**TypeScript needs ambient module declarations for query-suffixed image imports.** `vite/client`'s built-in asset types only cover bare extensions (`*.png`) with no query string, so `import x from './photo.png?w=300&format=webp'` fails `tsc -b` with `TS2307: Cannot find module`. TypeScript's ambient module wildcards only support a single `*` each (mirroring the standard `declare module '*.css'` shape) — a pattern like `'*.png?*'` with two wildcards silently fails to match. The fix, added in Task 4 and not in the original plan: `src/vite-imagetools.d.ts`, with one `declare module '*?w=<N>&format=webp'` block per distinct query string used across the codebase (5 total: 300, 400, 800, 1000, 1600).
+
 ## Self-Review Notes
 
 **Spec coverage:** Design spec §5's asset-diet paragraph → all 8 tasks. Fonts: Tasks 1-3. Images: Tasks 4-7. Full verification: Task 8.
