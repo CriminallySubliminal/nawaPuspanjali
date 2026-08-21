@@ -485,8 +485,10 @@ EOF
 - Modify: `src/pages/Landing.tsx`
 
 **Interfaces:**
-- Consumes: existing `distributionDistricts` array — no longer consumed by this section after this task (the marquees were its only consumer); leave the array in place since removing it is a separate, purely-cosmetic cleanup not required for correctness, and deleting unused data doesn't affect behavior. Note this in the commit rather than removing it, to keep this task's diff focused on the marquee-to-static-card change.
+- Consumes: nothing new.
 - Produces: no new exports.
+
+**Correction found during execution:** this task originally planned to leave the now-unused `distributionDistricts` array in place as out-of-scope cleanup. That doesn't work — this project's `tsconfig` has `noUnusedLocals` enabled, so an unused top-level `const` array fails the build (`TS6133`), not just lint. The array must be deleted in this same task for the build to stay green; Step 1 below includes that deletion.
 
 - [ ] **Step 1: Remove the two scrolling marquees, unhide the static summary card**
 

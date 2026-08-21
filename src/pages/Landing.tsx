@@ -248,87 +248,38 @@ export function Landing() {
                     </motion.div>
                 </div>
 
-                {/* Districts Display - Responsive Container */}
-                <div className="relative">
-                    {/* Mobile Compact Description */}
-                    <div className="md:hidden px-6 mb-12">
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            className="bg-white rounded-2xl border border-brand-darkest/10 p-8 flex flex-col items-center text-center gap-6 shadow-subtle"
-                        >
-                            <div className="w-16 h-16 bg-brand-deep/10 flex items-center justify-center rounded-full">
-                                <svg className="w-8 h-8 text-brand-deep" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 className="text-xl font-bold text-charcoal mb-2">Nationwide Coverage</h3>
-                                <p className="text-slate-text leading-relaxed">
-                                    We are proud to distribute our premium notebooks to every corner of Nepal, reaching students and professionals across all <strong>77 districts</strong>.
-                                </p>
-                            </div>
-                            <div className="w-full h-px bg-brand-darkest/5" />
-                            <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-                                <span className="text-brand-deep font-medium text-sm flex items-center gap-2">
-                                    <span className="w-1.5 h-1.5 bg-brand-deep rounded-full" />
-                                    Mechi to Mahakali
-                                </span>
-                                <span className="text-brand-mid font-medium text-sm flex items-center gap-2">
-                                    <span className="w-1.5 h-1.5 bg-brand-mid rounded-full" />
-                                    Himal to Terai
-                                </span>
-                            </div>
-                        </motion.div>
-                    </div>
-
-                    {/* Desktop Marquee Layout (hidden on mobile) */}
-                    <div className="hidden md:block">
-                        {/* Gradient Overlays for smooth fade effect */}
-                        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-ivory to-transparent z-10" />
-                        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-ivory to-transparent z-10" />
-
-                        {/* First Marquee - Left to Right */}
-                        <Marquee
-                            speed={40}
-                            gradient={false}
-                            className="py-4"
-                        >
-                            {distributionDistricts.slice(0, Math.ceil(distributionDistricts.length / 2)).map((district, index) => (
-                                <div
-                                    key={`row1-${index}`}
-                                    className="mx-3 px-6 py-3 bg-white/50 backdrop-blur-sm rounded-full border border-brand-darkest/10 hover:bg-brand-deep/5 hover:border-brand-deep/20 hover:scale-105 transition-all duration-300 cursor-default shadow-sm"
-                                >
-                                    <span className="text-charcoal font-medium whitespace-nowrap flex items-center gap-2">
-                                        <span className="w-2 h-2 bg-brand-deep rounded-full" />
-                                        {district}
-                                    </span>
-                                </div>
-                            ))}
-                        </Marquee>
-
-                        {/* Second Marquee - Right to Left */}
-                        <Marquee
-                            speed={35}
-                            gradient={false}
-                            direction="right"
-                            className="py-4"
-                        >
-                            {distributionDistricts.slice(Math.ceil(distributionDistricts.length / 2)).map((district, index) => (
-                                <div
-                                    key={`row2-${index}`}
-                                    className="mx-3 px-6 py-3 bg-white/50 backdrop-blur-sm rounded-full border border-brand-darkest/10 hover:bg-brand-mid/5 hover:border-brand-mid/20 hover:scale-105 transition-all duration-300 cursor-default shadow-sm"
-                                >
-                                    <span className="text-charcoal font-medium whitespace-nowrap flex items-center gap-2">
-                                        <span className="w-2 h-2 bg-brand-mid rounded-full" />
-                                        {district}
-                                    </span>
-                                </div>
-                            ))}
-                        </Marquee>
-                    </div>
+                {/* Districts Summary */}
+                <div className="px-4 sm:px-6 lg:px-12">
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="mx-auto flex max-w-3xl flex-col items-center gap-6 rounded-[4px] border border-border bg-paper p-8 text-center"
+                    >
+                        <div className="flex h-16 w-16 items-center justify-center rounded-[4px] bg-surface text-ink">
+                            <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 className="mb-2 text-xl font-bold text-ink">Nationwide Coverage</h3>
+                            <p className="leading-relaxed text-graphite">
+                                We are proud to distribute our premium notebooks to every corner of Nepal, reaching students and professionals across all <strong className="text-ink">77 districts</strong>.
+                            </p>
+                        </div>
+                        <div className="h-px w-full bg-border" />
+                        <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+                            <span className="flex items-center gap-2 text-sm font-medium text-graphite">
+                                <span className="h-1.5 w-1.5 rounded-full bg-crimson" />
+                                Mechi to Mahakali
+                            </span>
+                            <span className="flex items-center gap-2 text-sm font-medium text-graphite">
+                                <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+                                Himal to Terai
+                            </span>
+                        </div>
+                    </motion.div>
                 </div>
 
                 {/* Stats under marquee */}
@@ -412,39 +363,6 @@ const logos = [
     { name: 'Ruff', img: ruffLogo },
     { name: 'Bullet Plus', img: bulletPlusLogo },
 ]
-
-const distributionDistricts: string[] = [
-    'Kathmandu',
-    'Chitwan',
-    'Pokhara',
-    'Butwal',
-    'Biratnagar',
-    'Birgunj',
-    'Dharan',
-    'Bharatpur',
-    'Hetauda',
-    'Janakpur',
-    'Nepalgunj',
-    'Dhangadhi',
-    'Itahari',
-    'Bhaktapur',
-    'Lalitpur',
-    'Kirtipur',
-    'Damak',
-    'Tulsipur',
-    'Ghorahi',
-    'Birendranagar',
-    'Mahendranagar',
-    'Lahan',
-    'Rajbiraj',
-    'Gaur',
-    'Tansen',
-    'Baglung',
-    'Beni',
-    'Damauli',
-    'Gorkha',
-    'Syangja',
-];
 
 export default Landing;
 
