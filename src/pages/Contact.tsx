@@ -420,15 +420,9 @@ export function Contact() {
                         variants={scaleIn}
                         className="relative"
                     >
-                        {/* Map Container with styling */}
-                        <div className="relative rounded-2xl overflow-hidden shadow-heavy">
-                            {/* Decorative gradient border */}
-                            <div className="absolute inset-0 bg-gradient-to-br from-amber-400 via-amber-600 to-amber-800 p-[2px] rounded-2xl">
-                                <div className="w-full h-full bg-white rounded-2xl" />
-                            </div>
-
-                            {/* Map iframe */}
-                            <div className="relative z-10 rounded-2xl overflow-hidden">
+                        {/* Map Container */}
+                        <div className="relative rounded-[4px] overflow-hidden border border-border">
+                            <div className="relative z-10 rounded-[4px] overflow-hidden">
                                 <iframe
                                     title="Puspanjali Location"
                                     src="https://www.openstreetmap.org/export/embed.html?bbox=84.54062497041809%2C27.612296011390057%2C84.55062497041809%2C27.622296011390057&layer=mapnik&marker=27.617296011390057%2C84.54562497041809"
@@ -450,27 +444,29 @@ export function Contact() {
                         viewport={{ once: true }}
                         custom={1}
                         variants={fadeUp}
-                        className="mt-6 bg-white rounded-xl shadow-medium p-5 md:hidden"
+                        className="mt-6"
                     >
-                        <div className="flex items-center gap-4">
-                            <div className="w-10 h-10 bg-gradient-to-br from-amber-400 to-amber-600 rounded-lg flex items-center justify-center shrink-0">
-                                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                                </svg>
+                        <Card className="p-5 md:hidden">
+                            <div className="flex items-center gap-4">
+                                <div className="w-10 h-10 bg-surface text-ink rounded-[4px] flex items-center justify-center shrink-0">
+                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                                <div className="flex-1">
+                                    <h3 className="font-semibold text-ink">Jyamire, Chitwan, Nepal</h3>
+                                </div>
+                                <a
+                                    href="https://www.google.com/maps?q=27.617296011390057,84.54562497041809"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={buttonVariants({ variant: 'filled' })}
+                                >
+                                    Directions
+                                </a>
                             </div>
-                            <div className="flex-1">
-                                <h3 className="font-semibold text-charcoal">Jyamire, Chitwan, Nepal</h3>
-                            </div>
-                            <a
-                                href="https://www.google.com/maps?q=27.617296011390057,84.54562497041809"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="px-4 py-2 bg-charcoal text-white text-sm font-medium rounded-lg hover:bg-charcoal-light transition-colors"
-                            >
-                                Directions
-                            </a>
-                        </div>
+                        </Card>
                     </motion.div>
                 </div>
             </section>
