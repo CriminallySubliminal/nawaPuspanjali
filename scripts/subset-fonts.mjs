@@ -14,12 +14,26 @@ const BROAD_LATIN =
   '°±×÷€£¥©®™–—‘’“”…' +
   'àáâäåèéêëìíîïòóôöùúûüñçÀÁÂÄÅÈÉÊËÌÍÎÏÒÓÔÖÙÚÛÜÑÇ';
 
+// Ananda Lipi is a legacy non-Unicode Nepali font — literal ASCII/Devanagari
+// codepoints below are exactly what's typed in the 3 places that use
+// font-ananda (Layout.tsx footer x2, Landing.tsx x1). Subsetting by these
+// exact strings is correct regardless of what they visually render as.
+const ANANDA_TEXT =
+  "gj k'ikf~hnL" +
+  "कपी तथा स्टेशनरी उद्योग प्रा=लि=" +
+  "u'0f:t/Lo pTkfbg dof{lbt Jofkf/, gj k'ikf~hnL slk pBf]usf] cfwf/";
+
+// Tourmaline-Bold renders exactly one literal string anywhere (Header.tsx).
+const TOURMALINE_TEXT = 'Nawa Puspanjali';
+
 const jobs = [
   { src: join(FONTS_DIR, 'Moderustic', 'Moderustic-VariableFont_wght.ttf'), text: BROAD_LATIN },
   { src: join(FONTS_DIR, 'Crimson_Text', 'CrimsonText-Regular.ttf'), text: BROAD_LATIN },
   { src: join(FONTS_DIR, 'Crimson_Text', 'CrimsonText-SemiBold.ttf'), text: BROAD_LATIN },
   { src: join(FONTS_DIR, 'Crimson_Text', 'CrimsonText-Bold.ttf'), text: BROAD_LATIN },
   { src: join(FONTS_DIR, 'Crimson_Text', 'CrimsonText-Italic.ttf'), text: BROAD_LATIN },
+  { src: join(FONTS_DIR, 'Ananda', 'Ananda Lipi Bold Bt.ttf'), text: ANANDA_TEXT },
+  { src: join(FONTS_DIR, 'Tourmaline', 'Tourmaline-Bold.ttf'), text: TOURMALINE_TEXT },
 ];
 
 for (const job of jobs) {
