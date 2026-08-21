@@ -10,10 +10,13 @@
   ],
   "compilerOptions": {
     "baseUrl": ".",
+    // "ignoreDeprecations": "6.0",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ]
     },
-    "noUnusedLocals":false,
-    "noUnusedParameters":false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
   }
 }
