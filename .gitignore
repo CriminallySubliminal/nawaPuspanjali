@@ -61,3 +61,6 @@ recoil-persist
 # Vite-specific
 vite.config.ts.timestamp-*
 gui-config.json
+
+# Superpowers brainstorming companion (local mockup scratch space)
+.superpowers/
