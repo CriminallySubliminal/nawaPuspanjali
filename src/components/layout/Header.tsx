@@ -50,9 +50,9 @@ export function Header() {
             initial={{ y: -100 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
-            className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${isScrolled
-                ? 'glass shadow-medium py-3'
-                : 'bg-transparent py-5'
+            className={`fixed top-0 left-0 right-0 z-50 w-full bg-paper transition-[padding,box-shadow] duration-300 ${isScrolled
+                ? 'shadow-subtle py-3'
+                : 'py-5'
                 }`}
         >
             <div className="max-w-7xl mx-auto px-8 lg:px-12 w-full">
@@ -70,8 +70,8 @@ export function Header() {
                             className="h-10 w-auto object-contain"
                         />
                         <div className="hidden sm:block">
-                            <span className="block text-xl lg:text-xl font-tourmaline font-semibold text-charcoal tracking-tight leading-tight">Nawa Puspanjali</span>
-                            <span className="block text-[10px] lg:text-xs text-teal-500 bg-transparent uppercase tracking-wider font-semibold">Copy Tatha Stationery Udhyog Pvt. Ltd.</span>
+                            <span className="block text-xl lg:text-xl font-sans font-extrabold text-ink tracking-tight leading-tight">Nawa Puspanjali</span>
+                            <span className="block text-[10px] lg:text-xs text-graphite bg-transparent uppercase tracking-wider font-semibold">Copy Tatha Stationery Udhyog Pvt. Ltd.</span>
                         </div>
                     </Link>
 
@@ -136,12 +136,12 @@ function NavLink({ href, isActive, label, currentIndex, hoveredIndex, lastHovere
             onMouseEnter={() => onHover(currentIndex)}
         >
             <span className="relative">
-                <span className={`transition-colors duration-500 ${isActive ? 'text-brand-deep' : 'text-charcoal-light hover:text-charcoal'}`}>
+                <span className={`transition-colors duration-500 ${isActive ? 'text-crimson' : 'text-ink-light hover:text-ink'}`}>
                     {label}
                 </span>
 
                 <motion.div
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-brand-deep rounded-full shadow-[0_0_8px_rgba(231,29,54,0.4)]"
+                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-crimson rounded-full shadow-[0_0_8px_rgba(179,18,43,0.4)]"
                     initial={false}
                     animate={{
                         scaleX: isShowing ? 1 : 0,
