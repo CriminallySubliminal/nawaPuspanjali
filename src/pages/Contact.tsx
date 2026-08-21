@@ -149,21 +149,15 @@ export function Contact() {
             {/* ─── WhatsApp CTA Banner ─── */}
             <section className="relative z-10 pb-16">
                 <div className="container-wide">
-                    <motion.a
+                    <a
                         href={WHATSAPP_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true }}
-                        variants={fadeUp}
-                        whileHover={{ scale: 1.01 }}
-                        whileTap={{ scale: 0.99 }}
-                        className="block relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#25D366] to-[#128C7E] p-8 md:p-10 shadow-lg group cursor-pointer"
+                        className="block rounded-[4px] bg-[#25D366] p-8 md:p-10 group cursor-pointer transition-colors hover:bg-[#1fb955]"
                     >
-                        <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                             <div className="flex items-center gap-5">
-                                <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
+                                <div className="w-16 h-16 rounded-[4px] bg-white/15 flex items-center justify-center flex-shrink-0">
                                     <WhatsAppIcon className="w-8 h-8 text-white" />
                                 </div>
                                 <div>
@@ -176,7 +170,7 @@ export function Contact() {
                                 </div>
                             </div>
                             <div className="flex-shrink-0">
-                                <span className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-[#128C7E] font-bold shadow-md group-hover:shadow-lg transition-shadow">
+                                <span className="inline-flex items-center gap-2 px-6 py-3 rounded-[4px] bg-white text-[#128C7E] font-bold">
                                     Chat Now
                                     <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -184,11 +178,7 @@ export function Contact() {
                                 </span>
                             </div>
                         </div>
-                        {/* Decorative circles */}
-                        <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full" />
-                        <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-white/10 rounded-full" />
-                        <div className="absolute top-1/2 right-1/4 w-24 h-24 bg-white/5 rounded-full" />
-                    </motion.a>
+                    </a>
                 </div>
             </section>
 
