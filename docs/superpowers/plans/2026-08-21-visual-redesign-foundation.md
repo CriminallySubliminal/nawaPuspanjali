@@ -1,6 +1,6 @@
 # Visual Redesign — Foundation Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Stand up the shared "Modern Industrial" design-system foundation (color/font tokens, a shared Button and Card primitive, the header, and a plain-CSS mobile nav) that every page-level redesign plan depends on, and remove the design-related dead code the site no longer needs.
 
@@ -34,7 +34,7 @@ These apply to every task below and to every page-level plan that follows this o
 - Consumes: nothing (first task).
 - Produces: CSS custom properties every later task and every page-level plan relies on by name — `--color-ink`, `--color-ink-light`, `--color-graphite`, `--color-crimson`, `--color-crimson-dark`, `--color-surface`, `--color-paper` (new canonical names, for new/rebuilt code), plus every pre-existing legacy variable (`--charcoal`, `--amber-500`, `--graphite`, `--slate-text`, `--ivory`, `--warm-gray`, `--warm-gray-dark`, `--teal-*`, `--indigo-*`, `--color-brand-*`) retargeted to resolve to the same new values, so every page's current Tailwind classes (`text-charcoal`, `bg-amber-500`, `border-warm-gray-dark`, etc.) render correctly with zero JSX changes. `--font-sans` now resolves to Moderustic only; `--font-serif`, `--font-handwriting`, `--font-tourmaline` no longer exist.
 
-- [ ] **Step 1: Replace the `:root` neutral/text/accent variable block**
+- [x] **Step 1: Replace the `:root` neutral/text/accent variable block**
 
 In `src/index.css`, replace lines 69–98 (the `:root { ... }` block from `/* Neutral base */` through the `--indigo-700` line, stopping before `--radius`) with:
 
@@ -71,7 +71,7 @@ In `src/index.css`, replace lines 69–98 (the `:root { ... }` block from `/* Ne
 
 (Leave `--radius: 0.625rem;` and everything from there down in the `:root` block untouched — the shadcn radius scale isn't used by the new Button/Card primitives this plan adds, and auditing its other consumers is out of scope.)
 
-- [ ] **Step 2: Retarget the shadcn `--border` variable**
+- [x] **Step 2: Retarget the shadcn `--border` variable**
 
 Still in the `:root` block, find `--border: oklch(0.922 0 0);` (in the shadcn-semantic variable group, further down the same `:root` block) and change it to:
 
@@ -81,7 +81,7 @@ Still in the `:root` block, find `--border: oklch(0.922 0 0);` (in the shadcn-se
 
 This is the single flat border color used by `@layer base { * { @apply border-border ...} }`, so this one edit gives every element in the site the correct default border color.
 
-- [ ] **Step 3: Retarget the `@theme` block's legacy color aliases and add the new canonical tokens**
+- [x] **Step 3: Retarget the `@theme` block's legacy color aliases and add the new canonical tokens**
 
 Replace the `@theme { ... }` block's color section (from `--color-ivory` through `--color-forest-green`) with:
 
@@ -143,7 +143,7 @@ Replace the `@theme { ... }` block's color section (from `--color-ivory` through
 }
 ```
 
-- [ ] **Step 4: Delete the retired `@font-face` declarations and the Caveat import**
+- [x] **Step 4: Delete the retired `@font-face` declarations and the Caveat import**
 
 In `src/index.css`, delete:
 - Line 2: `@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');`
@@ -152,21 +152,21 @@ In `src/index.css`, delete:
 
 Keep the `Moderustic` and `Ananda` `@font-face` blocks exactly as they are.
 
-- [ ] **Step 5: Delete the now-unused font files**
+- [x] **Step 5: Delete the now-unused font files**
 
 ```bash
 rm -rf "src/assets/fonts/Crimson_Text"
 rm -rf "src/assets/fonts/Tourmaline"
 ```
 
-- [ ] **Step 6: Verify the build and visually check colors**
+- [x] **Step 6: Verify the build and visually check colors**
 
 Run: `npm run build`
 Expected: succeeds with no CSS `url()` resolution errors (confirms no leftover `@font-face` reference to the deleted font files) and no TypeScript errors.
 
 Then open the dev server (via the `run` skill) and check the Home page: text that was navy-charcoal should now read as the new near-black ink, and any element that was the old bright red/rose (`#e71d36`) should read as the new darker crimson (`#b3122b`). Check the browser console for 404s on font files — there should be none for Crimson Text/Tourmaline/Caveat, since nothing references them anymore.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add src/index.css
@@ -194,7 +194,7 @@ EOF
 - Consumes: `cn` from `src/lib/utils.ts` (existing); `--color-crimson`, `--color-crimson-dark`, `--color-ink`, `--color-ink-light`, `--color-paper` from Task 1.
 - Produces: `buttonVariants(props: { variant?: 'primary' | 'filled' | 'outline' }) => string` and `Button` (a styled `<button>`), both exported from `src/components/ui/Button.tsx`, for every page-level plan to consume — `variant="primary"` is the one-crimson-action-per-page button, `"filled"` and `"outline"` are the ink options.
 
-- [ ] **Step 1: Write the component**
+- [x] **Step 1: Write the component**
 
 ```tsx
 import { cva, type VariantProps } from 'class-variance-authority';
@@ -228,12 +228,12 @@ export function Button({ className, variant, ...props }: ButtonProps) {
 export default Button;
 ```
 
-- [ ] **Step 2: Verify it compiles**
+- [x] **Step 2: Verify it compiles**
 
 Run: `npx tsc -b --noEmit`
 Expected: no errors. (Nothing renders this component yet — page-level plans wire it up. Visual verification happens there.)
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/ui/Button.tsx
@@ -257,7 +257,7 @@ EOF
 - Consumes: `cn` from `src/lib/utils.ts`; `--color-border` (`border-border`, already an existing utility), `--color-paper`, `--color-ink` from Task 1.
 - Produces: `Card` — a `<div>` with flat 1px border, sharp 4px corners, no shadow, hover border-color change — exported from `src/components/ui/Card.tsx`, for `NotebookCard` and the Landing bento cards (both handled in their respective page-level plans) to compose.
 
-- [ ] **Step 1: Write the component**
+- [x] **Step 1: Write the component**
 
 ```tsx
 import type { HTMLAttributes } from 'react';
@@ -278,12 +278,12 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
 export default Card;
 ```
 
-- [ ] **Step 2: Verify it compiles**
+- [x] **Step 2: Verify it compiles**
 
 Run: `npx tsc -b --noEmit`
 Expected: no errors.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/ui/Card.tsx
@@ -304,7 +304,7 @@ EOF
 - Consumes: `--font-sans`, `text-ink`, `text-graphite`, `bg-paper`, `text-crimson`, `bg-crimson` (Task 1). Does not consume `Button`/`Card` (nav links are plain text links, not button-styled).
 - Produces: no new exports — `Header` keeps its existing signature and is still consumed by `Layout.tsx` unchanged.
 
-- [ ] **Step 1: Replace the wordmark block**
+- [x] **Step 1: Replace the wordmark block**
 
 In `src/components/layout/Header.tsx`, find:
 
@@ -324,7 +324,7 @@ Replace with:
                         </div>
 ```
 
-- [ ] **Step 2: Remove the glassmorphism scroll state**
+- [x] **Step 2: Remove the glassmorphism scroll state**
 
 Find:
 
@@ -346,7 +346,7 @@ Replace with:
 
 (The header is now always a solid paper background rather than transparent-then-blurred — it sits above a fixed-height spacer in `Layout.tsx`, not over hero content, so there's no readability reason to keep it transparent, and this removes the last `backdrop-filter` usage from primary navigation per the "static, no glass" rule.)
 
-- [ ] **Step 3: Recolor the active-link underline glow**
+- [x] **Step 3: Recolor the active-link underline glow**
 
 Find, inside the `NavLink` sub-component:
 
@@ -370,13 +370,13 @@ Replace with:
                     className="absolute -bottom-1 left-0 right-0 h-0.5 bg-crimson rounded-full shadow-[0_0_8px_rgba(179,18,43,0.4)]"
 ```
 
-- [ ] **Step 4: Verify**
+- [x] **Step 4: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 
 Open the dev server, check the Home page header: wordmark reads in the sans font at heavy weight (no serif-ish Tourmaline lettering), the header has a solid paper background at all scroll positions with a subtle shadow appearing only once scrolled, and the active/hovered nav link's underline glow is the new darker crimson, not the old bright red.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/layout/Header.tsx
@@ -403,7 +403,7 @@ EOF
 - Consumes: `react-router-dom`'s `Link`/`useLocation` (existing); `bg-ink`, `bg-paper`, `border-border`, `text-crimson`, `shadow-heavy` (Task 1).
 - Produces: `MobileNav` — accepts `items: { label: string; link: string; ariaLabel: string }[]` — exported from `src/components/layout/MobileNav.tsx`, consumed by `Layout.tsx` in place of `StaggeredMenu`.
 
-- [ ] **Step 1: Write `MobileNav.tsx`**
+- [x] **Step 1: Write `MobileNav.tsx`**
 
 ```tsx
 import { useEffect, useState } from 'react';
@@ -506,7 +506,7 @@ export default MobileNav;
 
 (This drops the old menu's `displaySocials`/`socialItems` — the footer already carries social links, and a second copy in the mobile menu is exactly the kind of redundant decoration the "minimal, purposeful motion" pass is meant to trim.)
 
-- [ ] **Step 2: Swap the import and usage in `Layout.tsx`**
+- [x] **Step 2: Swap the import and usage in `Layout.tsx`**
 
 Find:
 
@@ -560,13 +560,13 @@ Replace with:
             />
 ```
 
-- [ ] **Step 3: Verify**
+- [x] **Step 3: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 
 Open the dev server, resize the Browser pane to the mobile preset, and check: the hamburger button opens a right-side panel that slides in over a dimmed backdrop, each link navigates and closes the panel, the close (×) button and Escape key both close it, and clicking the backdrop closes it. Confirm there's no console error from the removed `gsap`/`StaggeredMenu` import.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/layout/MobileNav.tsx src/components/layout/Layout.tsx
@@ -595,7 +595,7 @@ EOF
 - Consumes: nothing (deletion-only task; depends on Task 5 having already removed the last `StaggeredMenu` usage).
 - Produces: nothing — this task only removes code and dependencies.
 
-- [ ] **Step 1: Confirm zero remaining importers**
+- [x] **Step 1: Confirm zero remaining importers**
 
 Run: `grep -rn "CircularGallery\|angled-slider\|AngledSlider" src/` — expected: no matches outside the files being deleted themselves.
 Run: `grep -rn "StaggeredMenu" src/` — expected: no matches (Task 5 already removed the only usage).
@@ -604,7 +604,7 @@ Run: `grep -rln "from 'ogl'\|from \"ogl\"" src/` — expected: only `src/compone
 
 If any of these greps return an unexpected match, stop and investigate before deleting — do not delete a file or dependency that still has a live consumer.
 
-- [ ] **Step 2: Delete the dead files**
+- [x] **Step 2: Delete the dead files**
 
 ```bash
 rm src/components/ui/CircularGallery.tsx
@@ -612,18 +612,18 @@ rm src/components/lightswind/angled-slider.tsx
 rm src/components/StaggeredMenu.tsx
 ```
 
-- [ ] **Step 3: Remove the now-unused dependencies**
+- [x] **Step 3: Remove the now-unused dependencies**
 
 ```bash
 npm uninstall ogl gsap @gsap/react
 ```
 
-- [ ] **Step 4: Verify**
+- [x] **Step 4: Verify**
 
 Run: `npm run build`
 Expected: succeeds — no missing-module errors, confirming nothing else depended on these files or packages.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A
