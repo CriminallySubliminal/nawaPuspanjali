@@ -17,7 +17,6 @@ const Marquee = unwrapDefault<typeof MarqueeModule.default>(MarqueeModule);
 import Carousel from '../components/ui/Carousel';
 import { buttonVariants } from '../components/ui/button-variants';
 import CountUp from '../components/CountUp';
-// import { GlowingCards, GlowingCard } from '../components/lightswind/glowing-cards'; // Moved to UnifiedFeaturesSection
 import UnifiedFeaturesSection from '../components/layout/UnifiedFeaturesSection';
 import { About } from './About';
 import pathsalaLogo from '../assets/images/logos/pathsala.png?w=300&format=webp';
