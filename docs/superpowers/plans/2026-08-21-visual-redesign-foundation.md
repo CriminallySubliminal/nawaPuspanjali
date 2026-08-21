@@ -451,14 +451,14 @@ export function MobileNav({ items }: MobileNavProps) {
         aria-label="Open menu"
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
-        className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5"
+        className="fixed right-6 top-5 z-[60] flex h-10 w-10 flex-col items-center justify-center gap-1.5"
       >
         <span className="h-0.5 w-6 bg-ink" />
         <span className="h-0.5 w-6 bg-ink" />
       </button>
 
       <div
-        className={`fixed inset-0 z-40 bg-ink/40 transition-opacity duration-300 ${
+        className={`fixed inset-0 z-[55] bg-ink/40 transition-opacity duration-300 ${
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         onClick={() => setOpen(false)}
@@ -467,7 +467,7 @@ export function MobileNav({ items }: MobileNavProps) {
 
       <aside
         id="mobile-nav-panel"
-        className={`fixed right-0 top-0 z-50 flex h-full w-full max-w-xs transform flex-col gap-2 bg-paper p-8 pt-24 shadow-heavy transition-transform duration-300 ${
+        className={`fixed right-0 top-0 z-[56] flex h-full w-full max-w-xs transform flex-col gap-2 bg-paper p-8 pt-24 shadow-heavy transition-transform duration-300 ${
           open ? 'translate-x-0' : 'translate-x-full'
         }`}
         aria-hidden={!open}
