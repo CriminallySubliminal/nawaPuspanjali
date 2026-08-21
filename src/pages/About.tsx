@@ -12,6 +12,8 @@ import keshavImg from '@/assets/images/team/keshav.webp?w=400&format=webp'
 import kishorImg from '@/assets/images/team/kishor.webp?w=400&format=webp'
 
 import facility2 from '../assets/images/photos/factory-2.webp?w=1600&format=webp';
+import facility3 from '../assets/images/photos/factory-3.webp?w=1600&format=webp';
+import warehouse1 from '../assets/images/photos/warehouse-1.webp?w=1600&format=webp';
 
 import packagingImg from '@/assets/images/machines/packaging_machine.webp?w=1000&format=webp';
 import rulingImg from '@/assets/images/machines/ruling_machine.png?w=1000&format=webp';
@@ -106,8 +108,8 @@ export function About() {
             </section>
 
 
-            {/* Section 3: Quality (Visual Left, Text Right) */}
-            <section className="py-12 md:py-20 lg:py-24 relative z-10 bg-white/50 backdrop-blur-sm">
+            {/* Section: Quality (Visual Left, Text Right) */}
+            <section className="py-12 md:py-20 lg:py-24 relative z-10 bg-surface">
                 <div className="container-wide">
                     <div className="grid lg:grid-cols-2 gap-16 items-center">
                         <motion.div
@@ -115,35 +117,21 @@ export function About() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true, margin: "-100px" }}
                             transition={{ duration: 0.7 }}
-                            className="order-2 lg:order-1 relative"
+                            className="order-2 lg:order-1 grid grid-cols-2 gap-4"
                         >
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-4 pt-8">
-                                    <div className="aspect-[3/4] rounded-xl bg-gray-100 overflow-hidden shadow-lg border border-gray-100">
-                                        {/* Placeholder for close-up of paper texture */}
-                                        <div className="w-full h-full bg-[#fcfbf9] relative">
-                                            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
-                                            <div className="absolute bottom-4 left-4 right-4 text-xs font-bold text-gray-400 tracking-widest uppercase">Premium Paper</div>
-                                        </div>
-                                    </div>
-                                    <div className="aspect-[4/3] rounded-xl bg-amber-100 overflow-hidden shadow-lg border border-amber-50 relative group">
-                                        <div className="absolute inset-0 flex items-center justify-center text-amber-800/20 group-hover:text-amber-600/30 transition-colors">
-                                            <svg className="w-16 h-16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z" /></svg>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="space-y-4">
-                                    <div className="aspect-[4/3] top-60 rounded-xl bg-teal-50 overflow-hidden shadow-lg border border-teal-50 relative group">
-                                        <div className="absolute inset-0 flex items-center justify-center text-teal-800/20 group-hover:text-teal-600/30 transition-colors">
-                                            <svg className="w-16 h-16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg>
-                                        </div>
-                                    </div>
-                                    {/* <div className="aspect-[3/4] rounded-xl bg-charcoal-light overflow-hidden shadow-lg border border-charcoal relative">
-                                        <div className="absolute inset-0 flex items-center justify-center">
-                                            <span className="text-white/80 font-serif italic text-3xl">Est. 2056 B.S.</span>
-                                        </div>
-                                    </div> */}
-                                </div>
+                            <div className="aspect-[3/4] overflow-hidden rounded-[4px] border border-border">
+                                <img
+                                    src={facility3}
+                                    alt="Quality control on the production line"
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
+                            <div className="aspect-[3/4] mt-8 overflow-hidden rounded-[4px] border border-border">
+                                <img
+                                    src={warehouse1}
+                                    alt="Finished stock ready for distribution"
+                                    className="w-full h-full object-cover"
+                                />
                             </div>
                         </motion.div>
 
@@ -154,10 +142,10 @@ export function About() {
                             transition={{ duration: 0.7 }}
                             className="order-1 lg:order-2"
                         >
-                            <h2 className="text-3xl md:text-4xl font-bold text-charcoal mb-6">
+                            <h2 className="text-3xl md:text-4xl font-bold text-ink mb-6">
                                 Uncompromising Quality
                             </h2>
-                            <div className="space-y-6 text-lg text-slate-text leading-relaxed">
+                            <div className="space-y-6 text-lg text-graphite leading-relaxed">
                                 <p>
                                     Quality isn't just a buzzword for us; it's the foundation of everything we do.
                                     We carefully select premium papers that are a joy to write on—smooth,
@@ -171,8 +159,8 @@ export function About() {
                             </div>
                             <ul className="mt-8 space-y-4">
                                 {['Premium 70-100 GSM Paper', 'Durable Binding Technologies', 'Precision Cut Edges'].map((item) => (
-                                    <li key={item} className="flex items-center gap-3 text-charcoal font-medium">
-                                        <div className="w-6 h-6 rounded-full bg-teal-100 flex items-center justify-center text-teal-600">
+                                    <li key={item} className="flex items-center gap-3 text-ink font-medium">
+                                        <div className="w-6 h-6 rounded-[4px] bg-surface flex items-center justify-center text-ink">
                                             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
                                         </div>
                                         {item}
