@@ -919,6 +919,8 @@ EOF
 
 **Interfaces:** none new (Task 2 already imported `Card`).
 
+**Correction found during execution:** this task's steps below propose wrapping each FAQ item in a `<motion.div>` around a plain `<details>`. That's unnecessary complexity — the *original* code already uses `motion.details` directly (framer-motion supports arbitrary custom elements via `motion.<tag>`), so the actual, simpler fix is to keep `motion.details` as the top-level element and just swap its className and its children's classNames to the flat/token treatment, with no extra wrapper div. The `Card`-vs-`<details>` incompatibility note below still applies (don't use the `Card` component here), but there's no need for a `<motion.div>` wrapper either.
+
 - [ ] **Step 1: Flatten the section wrapper and each FAQ item**
 
 Find:

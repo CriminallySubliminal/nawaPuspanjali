@@ -472,7 +472,7 @@ export function Contact() {
             </section>
 
             {/* ─── FAQ Section ─── */}
-            <section className="relative z-10 py-16 bg-white/50 backdrop-blur-sm">
+            <section className="relative z-10 py-16 bg-surface">
                 <div className="container-wide max-w-3xl">
                     <motion.div
                         initial="hidden"
@@ -481,10 +481,10 @@ export function Contact() {
                         variants={fadeUp}
                         className="text-center mb-10"
                     >
-                        <h2 className="text-3xl md:text-4xl font-bold text-charcoal mb-3">
+                        <h2 className="text-3xl md:text-4xl font-bold text-ink mb-3">
                             Frequently Asked Questions
                         </h2>
-                        <p className="text-slate-text">
+                        <p className="text-graphite">
                             Quick answers to common queries
                         </p>
                     </motion.div>
@@ -514,12 +514,12 @@ export function Contact() {
                                 whileInView="visible"
                                 viewport={{ once: true }}
                                 variants={fadeUp}
-                                className="group bg-white rounded-xl border border-gray-100 shadow-subtle overflow-hidden"
+                                className="group rounded-[4px] border border-border bg-paper overflow-hidden transition-colors duration-200 hover:border-ink"
                             >
                                 <summary className="flex items-center justify-between px-6 py-5 cursor-pointer select-none">
-                                    <span className="font-semibold text-charcoal pr-4">{faq.q}</span>
+                                    <span className="font-semibold text-ink pr-4">{faq.q}</span>
                                     <svg
-                                        className="w-5 h-5 text-slate-text flex-shrink-0 group-open:rotate-180 transition-transform duration-300"
+                                        className="w-5 h-5 text-graphite flex-shrink-0 group-open:rotate-180 transition-transform duration-300"
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
@@ -527,7 +527,7 @@ export function Contact() {
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                                     </svg>
                                 </summary>
-                                <div className="px-6 pb-5 text-slate-text leading-relaxed">
+                                <div className="px-6 pb-5 text-graphite leading-relaxed">
                                     {faq.a}
                                 </div>
                             </motion.details>
