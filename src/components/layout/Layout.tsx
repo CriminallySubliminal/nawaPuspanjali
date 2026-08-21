@@ -3,7 +3,7 @@ import { Header } from './Header';
 import { motion } from 'framer-motion';
 import GridPattern from '@/components/ui/grid-pattern';
 import { cn } from '@/lib/utils';
-import StaggeredMenu from '../StaggeredMenu';
+import MobileNav from './MobileNav';
 import { ScrollToTop } from './ScrollToTop';
 import companyLogo from '../../assets/images/logos/company_logo.png?w=300&format=webp';
 
@@ -25,28 +25,14 @@ export function Layout() {
                     "fixed inset-0 z-0 opacity-40",
                 )}
             />
-            <div className="lg:hidden">
-                <StaggeredMenu
-                    isFixed={true}
-                    position="right"
-                    displayLogo={false} // Header logo is already visible
-                    menuButtonColor="#011627"
-                    openMenuButtonColor="#011627"
-                    accentColor="#e71d36"
-                    colors={['#fdfffc', '#011627', '#e71d36']}
-                    items={[
-                        { label: 'Home', link: '/', ariaLabel: 'Go to home' },
-                        { label: 'Products', link: '/products', ariaLabel: 'Go to products' },
-                        { label: 'About', link: '/#about', ariaLabel: 'Go to about' },
-                        { label: 'Contact', link: '/contact', ariaLabel: 'Go to contact' }
-                    ]}
-                    displaySocials={true}
-                    socialItems={[
-                        { label: 'Facebook', link: '#' },
-                        { label: 'Instagram', link: '#' }
-                    ]}
-                />
-            </div>
+            <MobileNav
+                items={[
+                    { label: 'Home', link: '/', ariaLabel: 'Go to home' },
+                    { label: 'Products', link: '/products', ariaLabel: 'Go to products' },
+                    { label: 'About', link: '/#about', ariaLabel: 'Go to about' },
+                    { label: 'Contact', link: '/contact', ariaLabel: 'Go to contact' }
+                ]}
+            />
             <Header />
 
             {/* Spacer for fixed header */}
