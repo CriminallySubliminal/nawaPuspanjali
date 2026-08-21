@@ -123,44 +123,14 @@ export function Landing() {
 
 
             {/* ===== LOGO MARQUEE SECTION ===== */}
-            <section className='py-12 md:py-24 bg-ivory w-full'>
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="relative w-full mb-16 px-4 sm:px-6 lg:px-12 overflow-hidden"
-                >
-                    {/* Decorative Quote Marks Background */}
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-12 select-none opacity-[0.03] pointer-events-none">
-                        <span className="text-[20rem] font-serif leading-none">"</span>
-                    </div>
-
-                    <div className="max-w-5xl mx-auto text-center relative z-10">
-                        <div className="inline-flex items-center justify-center mb-6">
-                            {/* <div className="h-[1px] w-8 bg-amber-500/30"></div> */}
-                            {/* <span className="mx-4 text-xs font-bold uppercase tracking-[0.3em] text-amber-600/60">Our Philosophy</span> */}
-                            <div className="h-[1px] w-8 bg-transparent"></div>
-                        </div>
-
-                        <div className="relative inline-block">
-                            <span className="absolute -top-8 -left-10 text-6xl text-amber-500/20 font-serif">"</span>
-                            <h2 className="font-ananda italic text-3xl md:text-4xl lg:text-5xl leading-tight tracking-tight bg-gradient-to-r from-charcoal via-amber-600 to-charcoal bg-clip-text text-transparent px-4 py-2">
-                                {"u'0f:t/Lo pTkfbg dof{lbt Jofkf/, gj k'ikf~hnL slk pBf]usf] cfwf/"}
-                            </h2>
-                            <span className="absolute -bottom-8 -right-10 text-6xl text-amber-500/20 font-serif">"</span>
-                        </div>
-                    </div>
-                </motion.div>
-                <Marquee>
+            <section className="w-full bg-paper py-12 md:py-20">
+                <Marquee speed={30} className="py-2">
                     {logos.map((logo, index) => (
-                        <div className='w-32 mx-8 md:w-54 md:mx-20'>
-                            <img key={index} src={logo.img} alt={logo.name} />
+                        <div key={index} className="mx-8 w-32 md:mx-20 md:w-54">
+                            <img src={logo.img} alt={logo.name} />
                         </div>
                     ))}
                 </Marquee>
-
-
             </section>
 
 
