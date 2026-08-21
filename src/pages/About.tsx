@@ -6,20 +6,20 @@ import { cn } from '@/lib/utils';
 
 import documentSvg from '../assets/images/UIdesign/Document.svg';
 
-import termImg from '@/assets/images/logos/term.webp'
-import team1 from '@/assets/images/test/pexels-kampus-8353841.webp';
-import team2 from '@/assets/images/test/pexels-katerina-holmes-5905497.webp';
-import team3 from '@/assets/images/test/pexels-max-fischer-5211470.webp';
+import termImg from '@/assets/images/logos/term.webp?w=400&format=webp'
+import team1 from '@/assets/images/test/pexels-kampus-8353841.webp?w=400&format=webp';
+import team2 from '@/assets/images/test/pexels-katerina-holmes-5905497.webp?w=400&format=webp';
+import team3 from '@/assets/images/test/pexels-max-fischer-5211470.webp?w=400&format=webp';
 
-import founderImg from '@/assets/images/team/chandra_khanal.webp';
-import kumarImg from '@/assets/images/team/kumar_khanal.webp';
-import kiranImg from '@/assets/images/team/kiran_kumar_khanal.webp'
-import keshavImg from '@/assets/images/team/keshav.webp'
-import kishorImg from '@/assets/images/team/kishor.webp'
+import founderImg from '@/assets/images/team/chandra_khanal.webp?w=400&format=webp';
+import kumarImg from '@/assets/images/team/kumar_khanal.webp?w=400&format=webp';
+import kiranImg from '@/assets/images/team/kiran_kumar_khanal.webp?w=400&format=webp'
+import keshavImg from '@/assets/images/team/keshav.webp?w=400&format=webp'
+import kishorImg from '@/assets/images/team/kishor.webp?w=400&format=webp'
 
-import packagingImg from '@/assets/images/machines/packaging_machine.webp';
-import rulingImg from '@/assets/images/machines/ruling_machine.png';
-import bindingImg from '@/assets/images/machines/binding_machine.png';
+import packagingImg from '@/assets/images/machines/packaging_machine.webp?w=1000&format=webp';
+import rulingImg from '@/assets/images/machines/ruling_machine.png?w=1000&format=webp';
+import bindingImg from '@/assets/images/machines/binding_machine.png?w=1000&format=webp';
 
 
 /**
