@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { Card } from '../components/ui/Card';
 import { useState, useRef, type FormEvent } from 'react';
 import emailjs from "@emailjs/browser";
 
@@ -109,27 +110,18 @@ export function Contact() {
                                 icon: <LocationIcon />,
                                 title: 'Visit Us',
                                 content: 'Jyamire, Chitwan, Nepal',
-                                color: 'from-blue-500/10 to-indigo-500/10',
-                                iconBg: 'bg-blue-100',
-                                iconColor: 'text-blue-600',
                             },
                             {
                                 icon: <EmailIcon />,
                                 title: 'Email Us',
                                 content: 'pushpanjalicopy@gmail.com',
                                 href: 'mailto:pushpanjalicopy@gmail.com',
-                                color: 'from-purple-500/10 to-pink-500/10',
-                                iconBg: 'bg-purple-100',
-                                iconColor: 'text-purple-600',
                             },
                             {
                                 icon: <PhoneIcon />,
                                 title: 'Call Us',
                                 content: '+9779855057383',
                                 href: 'tel:+9779855057383',
-                                color: 'from-amber-500/10 to-orange-500/10',
-                                iconBg: 'bg-amber-100',
-                                iconColor: 'text-amber-600',
                             },
                             {
                                 icon: <WhatsAppIcon />,
@@ -137,9 +129,6 @@ export function Contact() {
                                 content: 'Chat with us instantly',
                                 href: WHATSAPP_URL,
                                 external: true,
-                                color: 'from-green-500/10 to-emerald-500/10',
-                                iconBg: 'bg-green-100',
-                                iconColor: 'text-green-600',
                             },
                         ].map((item, i) => (
                             <motion.div
@@ -624,26 +613,17 @@ interface ContactCardProps {
     content: string;
     href?: string;
     external?: boolean;
-    color: string;
-    iconBg: string;
-    iconColor: string;
 }
 
-function ContactCard({ icon, title, content, href, external, iconBg, iconColor }: ContactCardProps) {
+function ContactCard({ icon, title, content, href, external }: ContactCardProps) {
     const inner = (
-        <div className={cn(
-            "bg-white rounded-2xl p-6 shadow-subtle border border-gray-100/80 hover:shadow-medium transition-all duration-300 group h-full",
-            "hover:-translate-y-1"
-        )}>
-            <div className={cn(
-                "w-12 h-12 rounded-xl flex items-center justify-center mb-4",
-                iconBg, iconColor
-            )}>
+        <Card className="p-6 group h-full">
+            <div className="w-12 h-12 rounded-[4px] bg-surface text-ink flex items-center justify-center mb-4">
                 {icon}
             </div>
-            <h3 className="text-sm font-semibold text-slate-text uppercase tracking-wider mb-1">{title}</h3>
-            <p className="text-charcoal font-semibold group-hover:text-amber-600 transition-colors">{content}</p>
-        </div>
+            <h3 className="text-sm font-semibold text-graphite uppercase tracking-wider mb-1">{title}</h3>
+            <p className="text-ink font-semibold group-hover:text-crimson transition-colors">{content}</p>
+        </Card>
     );
 
     if (href) {
