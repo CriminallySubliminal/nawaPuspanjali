@@ -15,6 +15,7 @@ function unwrapDefault<T>(mod: unknown): T {
 }
 const Marquee = unwrapDefault<typeof MarqueeModule.default>(MarqueeModule);
 import Carousel from '../components/ui/Carousel';
+import { buttonVariants } from '../components/ui/button-variants';
 import CountUp from '../components/CountUp';
 // import { GlowingCards, GlowingCard } from '../components/lightswind/glowing-cards'; // Moved to UnifiedFeaturesSection
 import UnifiedFeaturesSection from '../components/layout/UnifiedFeaturesSection';
@@ -64,167 +65,61 @@ export function Landing() {
 
     return (
         <div>
-            {/* ===== TEMPORARY HERO SECTION (Testing) ===== */}
-            {/* ===== TEMPORARY HERO SECTION (Testing) ===== */}
-            <section className="relative overflow-hidden w-full bg-ivory">
-                {/* ── Desktop-only Full-bleed Background ── */}
-                <div className="absolute inset-0 z-0 hidden lg:block">
-                    <div className="absolute inset-0 bg-gradient-to-r from-ivory via-ivory/40 to-transparent z-10" />
-                    <AnimatePresence mode="wait">
-                        <motion.img
-                            key={`bg-desktop-${currentSlide}`}
-                            src={facilityImages[currentSlide].src}
-                            alt={facilityImages[currentSlide].label}
-                            initial={{ opacity: 0, scale: 1.06 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.98 }}
-                            transition={{ duration: 1.2, ease: 'easeInOut' }}
-                            className="absolute inset-0 w-full h-full object-cover"
-                        />
-                    </AnimatePresence>
-                </div>
-
-                {/* Content Container */}
-                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-16 sm:pt-20 lg:pt-24 pb-12 sm:pb-20 w-full">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-16 items-center">
-
-                        {/* 1. Text Content (Always first in flow) */}
-                        <div className="relative text-center lg:text-left flex flex-col items-center lg:items-start z-20">
-                            {/* Main Headline */}
-                            <motion.h1
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.6, delay: 0.15 }}
-                                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-slate-900 leading-tight mb-6"
-                            >
+            {/* ===== Hero ===== */}
+            <section className="relative w-full bg-paper py-16 lg:py-24">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
+                    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[3fr_2fr]">
+                        <motion.div
+                            initial={{ opacity: 0, y: 30 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6 }}
+                            className="text-center lg:text-left"
+                        >
+                            <h1 className="text-4xl font-bold leading-tight text-ink sm:text-5xl md:text-6xl lg:text-7xl">
                                 Premium Notebooks.
                                 <br />
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-deep via-brand-mid to-brand-light">
-                                    Crafted with Purpose.
-                                </span>
-                            </motion.h1>
-
-                            {/* Subheadline (Brief on mobile) */}
-                            <motion.p
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.6, delay: 0.3 }}
-                                className=" text-sm text-lg md:text-xl text-slate-600 leading-relaxed mb-10 max-w-xl"
-                            >
+                                Crafted with Purpose.
+                            </h1>
+                            <div className="mx-auto mt-6 h-0.5 w-16 bg-crimson lg:mx-0" />
+                            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-graphite md:text-xl">
                                 From classrooms to boardrooms, quality stationery that inspires
                                 creativity and supports your every written word.
-                            </motion.p>
-
-                            {/* CTA Buttons (Desktop only or below slideshow on mobile?) */}
-                            {/* User asked for title at top, slideshow below it. CTA fits best below text or below slideshow. 
-                                Usually title+subtext go together. Let's keep CTAs below subheadline for now. */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.6, delay: 0.45 }}
-                                className="hidden lg:flex flex-row items-start gap-4"
-                            >
-                                <Link
-                                    to="/products"
-                                    className="group inline-flex items-center gap-3 px-8 py-4 bg-brand-deep text-white font-semibold rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300"
-                                >
+                            </p>
+                            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
+                                <Link to="/products" className={buttonVariants({ variant: 'primary' })}>
                                     Explore Products
-                                    <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                    </svg>
                                 </Link>
-                                <Link
-                                    to="/#about"
-                                    className="inline-flex items-center gap-2 px-8 py-4 border-2 border-brand-deep/20 text-brand-deep font-semibold rounded-xl hover:bg-brand-deep/5 hover:border-brand-deep/40 backdrop-blur-sm transition-all duration-300"
-                                >
+                                <Link to="/#about" className={buttonVariants({ variant: 'outline' })}>
                                     Learn About Us
                                 </Link>
-                            </motion.div>
-                        </div>
+                            </div>
+                        </motion.div>
 
-                        {/* 2. Mobile-only Slideshow Block / Desktop visual space */}
-                        <div className="relative">
-                            {/* Mobile Slideshow */}
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.8, delay: 0.4 }}
-                                className="lg:hidden relative aspect-[4/3] sm:aspect-video w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white"
-                            >
-                                <AnimatePresence mode="wait">
-                                    <motion.img
-                                        key={`bg-mobile-${currentSlide}`}
-                                        src={facilityImages[currentSlide].src}
-                                        alt={facilityImages[currentSlide].label}
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        exit={{ opacity: 0 }}
-                                        transition={{ duration: 0.8 }}
-                                        className="absolute inset-0 w-full h-full object-cover"
-                                    />
-                                </AnimatePresence>
-
-                                {/* Label in center */}
-                                <div className="absolute inset-0 flex items-center justify-center z-10">
-                                    <motion.div
-                                        key={`label-mobile-${currentSlide}`}
-                                        initial={{ opacity: 0, scale: 0.8 }}
-                                        animate={{ opacity: 1, scale: 1 }}
-                                        className="px-6 py-2 bg-black/40 backdrop-blur-md border border-white/20 rounded-full text-white text-sm font-medium tracking-wide"
-                                    >
-                                        {facilityImages[currentSlide].label}
-                                    </motion.div>
-                                </div>
-
-                                {/* Dark overlay for readability if needed, but centering label is the goal */}
-                                <div className="absolute inset-0 bg-black/10 pointer-events-none" />
-                            </motion.div>
-
-                            {/* Mobile CTA Buttons (Below slideshow) */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.6, delay: 0.6 }}
-                                className="lg:hidden flex flex-col sm:flex-row items-center justify-center gap-4 mt-10"
-                            >
-                                <Link
-                                    to="/products"
-                                    className="w-full sm:w-auto group inline-flex items-center justify-center gap-3 px-8 py-4 bg-brand-deep text-white font-semibold rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300"
-                                >
-                                    Explore Products
-                                    <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                    </svg>
-                                </Link>
-                                <Link
-                                    to="/#about"
-                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-brand-deep/20 text-brand-deep font-semibold rounded-xl hover:bg-brand-deep/5 transition-all duration-300"
-                                >
-                                    Learn About Us
-                                </Link>
-                            </motion.div>
-
-                            {/* Desktop Label (Optional, but user said "label in the center of the image" for mobile, let's add it to desktop background too for consistency if it looks good) */}
-                            {/* Actually, user specified "in mobile view". Let's stick to mobile primarily. */}
-                        </div>
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.97 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.6, delay: 0.15 }}
+                            className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-[4px] border border-border lg:max-w-none"
+                        >
+                            <AnimatePresence mode="wait">
+                                <motion.img
+                                    key={`hero-${currentSlide}`}
+                                    src={facilityImages[currentSlide].src}
+                                    alt={facilityImages[currentSlide].label}
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    transition={{ duration: 0.8 }}
+                                    className="absolute inset-0 h-full w-full object-cover"
+                                />
+                            </AnimatePresence>
+                            <div className="absolute bottom-4 left-4 bg-ink/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-paper">
+                                {facilityImages[currentSlide].label}
+                            </div>
+                        </motion.div>
                     </div>
                 </div>
-
-                {/* Accent glows for desktop background */}
-                <div className="hidden lg:block">
-                    <motion.div
-                        animate={{ opacity: [0.3, 0.5, 0.3] }}
-                        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                        className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-gradient-to-br from-brand-light/20 to-brand-mid/10 rounded-full blur-3xl z-[1]"
-                    />
-                    <motion.div
-                        animate={{ opacity: [0.2, 0.4, 0.2] }}
-                        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-                        className="absolute -bottom-32 -right-32 w-[400px] h-[400px] bg-gradient-to-tl from-brand-deep/15 to-brand-lightest/10 rounded-full blur-3xl z-[1]"
-                    />
-                </div>
             </section>
-            {/* ===== END TEMPORARY HERO SECTION ===== */}
 
 
             {/* ===== LOGO MARQUEE SECTION ===== */}
