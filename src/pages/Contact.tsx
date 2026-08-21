@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Card } from '../components/ui/Card';
+import { buttonVariants } from '../components/ui/button-variants';
 import { useState, useRef, type FormEvent } from 'react';
 import emailjs from "@emailjs/browser";
 
@@ -196,20 +197,18 @@ export function Contact() {
                             className="lg:col-span-3"
                         >
                             <div className={cn(
-                                "bg-white rounded-2xl p-8 md:p-10 shadow-medium border transition-all duration-500",
-                                isHighlighted
-                                    ? "border-amber-500 ring-4 ring-amber-500/20 scale-[1.01] shadow-heavy"
-                                    : "border-gray-100/80"
+                                "rounded-[4px] bg-paper p-8 md:p-10 border transition-colors duration-500",
+                                isHighlighted ? "border-crimson" : "border-border"
                             )}>
                                 <div className="flex items-center gap-3 mb-8">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
-                                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <div className="w-10 h-10 rounded-[4px] bg-surface flex items-center justify-center">
+                                        <svg className="w-5 h-5 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                                         </svg>
                                     </div>
                                     <div>
-                                        <h2 className="text-2xl font-bold text-charcoal">Send us a Message</h2>
-                                        <p className="text-sm text-slate-text">We'll get back to you within 24 hours</p>
+                                        <h2 className="text-2xl font-bold text-ink">Send us a Message</h2>
+                                        <p className="text-sm text-graphite">We'll get back to you within 24 hours</p>
                                     </div>
                                 </div>
 
@@ -232,7 +231,7 @@ export function Contact() {
                                             <select
                                                 id="subject"
                                                 name="subject"
-                                                className="w-full px-4 py-3.5 bg-ivory border border-warm-gray-dark rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition text-charcoal appearance-none cursor-pointer"
+                                                className="w-full px-4 py-3.5 bg-paper border border-border rounded-[4px] focus:outline-none focus:ring-2 focus:ring-crimson focus:border-transparent transition text-ink appearance-none cursor-pointer"
                                             >
                                                 <option value="">Select a topic</option>
                                                 <option value="order">Product Order</option>
@@ -250,7 +249,7 @@ export function Contact() {
                                             id="message"
                                             name="message"
                                             rows={5}
-                                            className="w-full px-4 py-3.5 bg-ivory border border-warm-gray-dark rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition resize-none text-charcoal"
+                                            className="w-full px-4 py-3.5 bg-paper border border-border rounded-[4px] focus:outline-none focus:ring-2 focus:ring-crimson focus:border-transparent transition resize-none text-ink"
                                             placeholder="Tell us what you need..."
                                         />
                                     </div>
@@ -267,18 +266,16 @@ export function Contact() {
                                         </p>
                                     )}
 
-                                    <motion.button
+                                    <button
                                         type="submit"
                                         disabled={status === "sending"}
-                                        whileHover={{ scale: status === "sending" ? 1 : 1.02 }}
-                                        whileTap={{ scale: status === "sending" ? 1 : 0.98 }}
-                                        className="w-full px-6 py-4 bg-gradient-to-r from-charcoal to-charcoal-light text-white font-bold rounded-xl shadow-medium hover:shadow-heavy transition-all flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
+                                        className={cn(buttonVariants({ variant: 'primary' }), 'w-full')}
                                     >
                                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                                         </svg>
                                         {status === "sending" ? "Sending..." : "Send Message"}
-                                    </motion.button>
+                                    </button>
                                 </form>
                             </div>
                         </motion.div>
@@ -293,12 +290,12 @@ export function Contact() {
                             className="lg:col-span-2 space-y-6"
                         >
                             {/* Business Hours Card */}
-                            <div className="bg-white rounded-2xl p-7 shadow-medium border border-gray-100/80">
+                            <Card className="p-7">
                                 <div className="flex items-center gap-3 mb-6">
-                                    <div className="w-10 h-10 rounded-xl bg-teal-100 flex items-center justify-center">
+                                    <div className="w-10 h-10 rounded-[4px] bg-surface flex items-center justify-center">
                                         <ClockIcon />
                                     </div>
-                                    <h3 className="text-lg font-bold text-charcoal">Business Hours</h3>
+                                    <h3 className="text-lg font-bold text-ink">Business Hours</h3>
                                 </div>
                                 <div className="space-y-3">
                                     {[
@@ -307,77 +304,72 @@ export function Contact() {
                                     ].map((schedule) => (
                                         <div
                                             key={schedule.day}
-                                            className={cn(
-                                                "flex items-center justify-between px-4 py-3 rounded-xl",
-                                                schedule.active
-                                                    ? "bg-teal-50/50 border border-teal-100"
-                                                    : "bg-gray-50 border border-gray-100"
-                                            )}
+                                            className="flex items-center justify-between px-4 py-3 rounded-[4px] border border-border bg-surface"
                                         >
-                                            <span className="font-medium text-charcoal text-sm">{schedule.day}</span>
+                                            <span className="font-medium text-ink text-sm">{schedule.day}</span>
                                             <span className={cn(
                                                 "text-sm font-semibold",
-                                                schedule.active ? "text-teal-600" : "text-gray-400"
+                                                schedule.active ? "text-ink" : "text-graphite"
                                             )}>
                                                 {schedule.time}
                                             </span>
                                         </div>
                                     ))}
                                 </div>
-                            </div>
+                            </Card>
 
                             {/* Quick Actions Card */}
-                            <div className="bg-white rounded-2xl p-7 shadow-medium border border-gray-100/80">
+                            <Card className="p-7">
                                 <div className="flex items-center gap-3 mb-6">
-                                    <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
-                                        <svg className="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <div className="w-10 h-10 rounded-[4px] bg-surface flex items-center justify-center">
+                                        <svg className="w-5 h-5 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
                                         </svg>
                                     </div>
-                                    <h3 className="text-lg font-bold text-charcoal">Quick Actions</h3>
+                                    <h3 className="text-lg font-bold text-ink">Quick Actions</h3>
                                 </div>
                                 <div className="space-y-3">
                                     <a
                                         href={WHATSAPP_URL}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center gap-3 p-3 rounded-xl bg-green-50 hover:bg-green-100 border border-green-100 transition-colors group"
+                                        className="flex items-center gap-3 p-3 rounded-[4px] border border-[#25D366]/30 bg-[#25D366]/10 hover:bg-[#25D366]/15 transition-colors group"
                                     >
-                                        <WhatsAppIcon className="w-5 h-5 text-green-600" />
-                                        <span className="text-sm font-semibold text-green-800">Chat on WhatsApp</span>
-                                        <svg className="w-4 h-4 text-green-500 ml-auto group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <WhatsAppIcon className="w-5 h-5 text-[#128C7E]" />
+                                        <span className="text-sm font-semibold text-[#128C7E]">Chat on WhatsApp</span>
+                                        <svg className="w-4 h-4 text-[#128C7E] ml-auto group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                                         </svg>
                                     </a>
                                     <button
                                         onClick={handleEmailAction}
-                                        className="w-full flex items-center gap-3 p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-100 transition-colors group text-left"
+                                        className="w-full flex items-center gap-3 p-3 rounded-[4px] border border-border bg-paper hover:border-ink transition-colors group text-left"
                                     >
-                                        <EmailIcon className="w-5 h-5 text-purple-600" />
-                                        <span className="text-sm font-semibold text-purple-800">Send an Email</span>
-                                        <svg className="w-4 h-4 text-purple-500 ml-auto group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <EmailIcon className="w-5 h-5 text-ink" />
+                                        <span className="text-sm font-semibold text-ink">Send an Email</span>
+                                        <svg className="w-4 h-4 text-graphite ml-auto group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                                         </svg>
                                     </button>
                                     <Link
                                         to="/brands"
-                                        className="flex items-center gap-3 p-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-100 transition-colors group"
+                                        className="flex items-center gap-3 p-3 rounded-[4px] border border-border bg-paper hover:border-ink transition-colors group"
                                     >
-                                        <svg className="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg className="w-5 h-5 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                                         </svg>
-                                        <span className="text-sm font-semibold text-amber-800">Browse Products</span>
-                                        <svg className="w-4 h-4 text-amber-500 ml-auto group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <span className="text-sm font-semibold text-ink">Browse Products</span>
+                                        <svg className="w-4 h-4 text-graphite ml-auto group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                                         </svg>
                                     </Link>
                                 </div>
-                            </div>
+                            </Card>
 
                             {/* Social / Follow Us Card */}
-                            <div className="bg-gradient-to-br from-charcoal to-charcoal-light rounded-2xl p-7 shadow-medium text-white">
+                            <div className="rounded-[4px] bg-ink p-7 text-paper">
                                 <h3 className="text-lg font-bold mb-2">Follow Us</h3>
-                                <p className="text-white/60 text-sm mb-5">Stay connected for updates and offers</p>
+                                <p className="text-paper/60 text-sm mb-5">Stay connected for updates and offers</p>
                                 <div className="flex gap-3">
                                     {[
                                         { label: 'Facebook', icon: <FacebookIcon />, href: '#' },
@@ -389,7 +381,7 @@ export function Contact() {
                                             href={social.href}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="w-12 h-12 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+                                            className="w-12 h-12 rounded-[4px] bg-paper/10 hover:bg-paper/20 flex items-center justify-center transition-colors"
                                             aria-label={social.label}
                                         >
                                             {social.icon}
