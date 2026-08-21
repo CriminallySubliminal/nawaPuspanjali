@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import GridPattern from '@/components/ui/grid-pattern';
 import { cn } from '@/lib/utils';
 import { Card } from '../components/ui/Card';
+import { buttonVariants } from '../components/ui/button-variants';
 
 import termImg from '@/assets/images/logos/term.webp?w=400&format=webp'
 
@@ -371,23 +372,18 @@ export function About() {
                             initial={{ opacity: 0, scale: 0.9 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
-                            className="inline-block p-1 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600"
+                            className="rounded-[4px] border border-border bg-paper p-6 sm:p-8 md:p-16 text-center"
                         >
-                            <div className="bg-ivory rounded-xl custom-border p-6 sm:p-8 md:p-16 text-center">
-                                <h2 className="text-3xl font-bold text-charcoal mb-6 font-serif">Start Your Journey with Us</h2>
-                                <p className="text-slate-text mb-8 max-w-lg mx-auto">
-                                    Discover the difference a premium notebook makes to your productivity and creativity.
-                                </p>
-                                <Link
-                                    to="/brands"
-                                    className="inline-flex items-center gap-3 px-8 py-4 bg-charcoal text-white font-bold rounded-xl shadow-lg hover:bg-charcoal-light hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
-                                >
-                                    Explore Our Collection
-                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                    </svg>
-                                </Link>
-                            </div>
+                            <h2 className="text-3xl font-bold text-ink mb-6">Start Your Journey with Us</h2>
+                            <p className="text-graphite mb-8 max-w-lg mx-auto">
+                                Discover the difference a premium notebook makes to your productivity and creativity.
+                            </p>
+                            <Link to="/brands" className={buttonVariants({ variant: 'primary' })}>
+                                Explore Our Collection
+                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </Link>
                         </motion.div>
                     </div>
                 </div>
