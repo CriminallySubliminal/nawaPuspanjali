@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import GridPattern from '@/components/ui/grid-pattern';
 import { cn } from '@/lib/utils';
 import { Card } from '../components/ui/Card';
 import { buttonVariants } from '../components/ui/button-variants';
@@ -28,17 +27,6 @@ import bindingImg from '@/assets/images/machines/binding_machine.png?w=1000&form
 export function About() {
     return (
         <div className="min-h-screen bg-ivory relative overflow-hidden">
-            <GridPattern
-                width={40}
-                height={40}
-                x={-1}
-                y={-1}
-                strokeDasharray={"4 2"}
-                className={cn(
-                    "fixed inset-0 z-0 opacity-30 text-warm-gray-dark",
-                )}
-            />
-
             {/* Hero Section */}
             <section className="relative py-20 lg:py-24 overflow-hidden">
                 <div className="container-wide relative z-10 text-center">

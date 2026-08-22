@@ -1,8 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import { Header } from './Header';
 import { motion } from 'framer-motion';
-import GridPattern from '@/components/ui/grid-pattern';
-import { cn } from '@/lib/utils';
 import MobileNav from './MobileNav';
 import { ScrollToTop } from './ScrollToTop';
 import companyLogo from '../../assets/images/logos/company_logo.png?w=300&format=webp';
@@ -15,16 +13,6 @@ export function Layout() {
     return (
         <div className="min-h-screen bg-ivory relative overflow-hidden scroll-smooth">
             <ScrollToTop />
-            <GridPattern
-                width={30}
-                height={30}
-                x={-1}
-                y={-1}
-                strokeDasharray={"4 2"}
-                className={cn(
-                    "fixed inset-0 z-0 opacity-40",
-                )}
-            />
             <MobileNav
                 items={[
                     { label: 'Home', link: '/', ariaLabel: 'Go to home' },
