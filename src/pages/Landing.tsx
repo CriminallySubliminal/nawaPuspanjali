@@ -28,7 +28,10 @@ export function Landing() {
                             transition={{ duration: 0.6 }}
                             className="text-center lg:text-left"
                         >
-                            <h1 className="text-4xl font-bold leading-tight text-ink sm:text-5xl md:text-6xl lg:text-7xl">
+                            <p lang="ne" className="mx-auto max-w-xl text-base font-semibold leading-snug text-crimson sm:text-lg lg:mx-0">
+                                गुणस्तरीय उत्पादन मर्यादित व्यापार, नव पुष्पाञ्जली कपि उद्योगको आधार
+                            </p>
+                            <h1 className="mt-4 text-4xl font-bold leading-tight text-ink sm:text-5xl md:text-6xl lg:text-7xl">
                                 Premium Notebooks.
                                 <br />
                                 Crafted with Purpose.
