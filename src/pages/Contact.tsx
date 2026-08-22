@@ -546,34 +546,29 @@ export function Contact() {
                         variants={scaleIn}
                         className="text-center"
                     >
-                        <div className="inline-block p-1 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600">
-                            <div className="bg-ivory rounded-xl p-10 md:p-14 text-center">
-                                <h2 className="text-3xl font-bold text-charcoal mb-4 font-serif">
-                                    Ready to Get Started?
-                                </h2>
-                                <p className="text-slate-text mb-8 max-w-lg mx-auto">
-                                    Whether it's a single order or a large partnership, we're just a message away.
-                                </p>
-                                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                                    <a
-                                        href={WHATSAPP_URL}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-3 px-8 py-4 bg-[#25D366] text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
-                                    >
-                                        <WhatsAppIcon className="w-5 h-5" />
-                                        WhatsApp Us
-                                    </a>
-                                    <Link
-                                        to="/brands"
-                                        className="inline-flex items-center gap-3 px-8 py-4 bg-charcoal text-white font-bold rounded-xl shadow-lg hover:bg-charcoal-light hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
-                                    >
-                                        Explore Products
-                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                        </svg>
-                                    </Link>
-                                </div>
+                        <div className="rounded-[4px] border border-border bg-paper p-10 md:p-14 text-center">
+                            <h2 className="text-3xl font-bold text-ink mb-4">
+                                Ready to Get Started?
+                            </h2>
+                            <p className="text-graphite mb-8 max-w-lg mx-auto">
+                                Whether it's a single order or a large partnership, we're just a message away.
+                            </p>
+                            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                                <a
+                                    href={WHATSAPP_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-3 px-8 py-4 bg-[#25D366] text-white font-bold rounded-[4px] transition-colors hover:bg-[#1fb955]"
+                                >
+                                    <WhatsAppIcon className="w-5 h-5" />
+                                    WhatsApp Us
+                                </a>
+                                <Link to="/brands" className={buttonVariants({ variant: 'filled' })}>
+                                    Explore Products
+                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                    </svg>
+                                </Link>
                             </div>
                         </div>
                     </motion.div>
@@ -630,7 +625,7 @@ function FormField({
 }) {
     return (
         <div>
-            <label className="block text-sm font-semibold text-charcoal mb-2" htmlFor={id}>
+            <label className="block text-sm font-semibold text-ink mb-2" htmlFor={id}>
                 {label}
             </label>
             <input
@@ -638,7 +633,7 @@ function FormField({
                 name={id}
                 type={type}
                 id={id}
-                className="w-full px-4 py-3.5 bg-ivory border border-warm-gray-dark rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition text-charcoal"
+                className="w-full px-4 py-3.5 bg-paper border border-border rounded-[4px] focus:outline-none focus:ring-2 focus:ring-crimson focus:border-transparent transition text-ink"
                 placeholder={placeholder}
             />
         </div>
