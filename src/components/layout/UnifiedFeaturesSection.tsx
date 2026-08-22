@@ -26,9 +26,9 @@ export default function UnifiedFeaturesSection() {
                     {/* <span className="text-brand-deep font-bold tracking-wider uppercase text-sm mb-4 inline-block">
                         Why Puspanjali
                     </span> */}
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-charcoal leading-tight mb-6">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-ink leading-tight mb-6">
                         Quality You Can <br />
-                        <span className="italic font-serif text-slate-text">Feel & Trust</span>
+                        <span className="text-graphite">Feel & Trust</span>
                     </h2>
                     <p className="text-lg text-graphite max-w-2xl mx-auto leading-relaxed">
                         Built on principles of quality, reliability, and thoughtful design.
