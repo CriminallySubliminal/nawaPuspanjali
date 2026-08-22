@@ -1,6 +1,6 @@
 # Visual Redesign — Contact Page Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Restyle `src/pages/Contact.tsx` (768 lines, the largest file in the codebase) in place — same structure (hero, quick-contact cards, WhatsApp banner, form + sidebar, map, FAQ, bottom CTA), flattened to the Modern Industrial system, with WhatsApp's own brand green kept as the one deliberate exception to the one-accent-color rule and the form's "Send Message" button promoted to the page's one primary crimson action.
 
@@ -27,7 +27,7 @@
 
 **Interfaces:** none new.
 
-- [ ] **Step 1: Remove the local `GridPattern` and flatten the hero**
+- [x] **Step 1: Remove the local `GridPattern` and flatten the hero**
 
 Find:
 
@@ -99,7 +99,7 @@ Replace with:
 
 This removes the redundant local `GridPattern` (Layout.tsx's global one already covers every page), flattens the gradient "Connect" text to solid ink, and drops both decorative blur circles.
 
-- [ ] **Step 2: Remove the now-unused `GridPattern` import**
+- [x] **Step 2: Remove the now-unused `GridPattern` import**
 
 Find:
 
@@ -109,14 +109,14 @@ import GridPattern from '@/components/ui/grid-pattern';
 
 Delete this line. Check whether `cn` is still used elsewhere in the file before touching that import — it is (several other spots in this large file use `cn`), so leave `import { cn } from '@/lib/utils';` in place.
 
-- [ ] **Step 3: Verify**
+- [x] **Step 3: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server on the Contact page: confirm the headline reads in solid ink with no gradient, no decorative blur circles, and the background grid texture still shows (from Layout's global one) but isn't doubled up.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/Contact.tsx
@@ -142,7 +142,7 @@ EOF
 **Interfaces:**
 - Consumes: `Card` from `../components/ui/Card` (new import).
 
-- [ ] **Step 1: Flatten the 4-item data array**
+- [x] **Step 1: Flatten the 4-item data array**
 
 Find the array passed to `.map()` inside the "Quick Contact Cards" section (the one with `icon`, `title`, `content`, `color`, `iconBg`, `iconColor` per item — `color` is worth noting is already dead: `ContactCard` never destructures or reads it today). Replace the whole array literal with:
 
@@ -177,7 +177,7 @@ Find the array passed to `.map()` inside the "Quick Contact Cards" section (the 
 
 (Drops `color`/`iconBg`/`iconColor` entirely — every card's icon chip becomes the same neutral treatment in Step 2, so there's nothing left to parameterize per item.)
 
-- [ ] **Step 2: Rewrite the `ContactCard` component**
+- [x] **Step 2: Rewrite the `ContactCard` component**
 
 Find:
 
@@ -234,20 +234,20 @@ function ContactCard({ icon, title, content, href, external }: ContactCardProps)
     );
 ```
 
-- [ ] **Step 3: Add the `Card` import**
+- [x] **Step 3: Add the `Card` import**
 
 ```tsx
 import { Card } from '../components/ui/Card';
 ```
 
-- [ ] **Step 4: Verify**
+- [x] **Step 4: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server: confirm all 4 quick-contact cards have identical flat-bordered styling (no per-card blue/purple/amber/green), the icon chip is neutral surface/ink, and hovering a card darkens its border with no lift.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/pages/Contact.tsx
@@ -272,7 +272,7 @@ EOF
 
 **Interfaces:** none new.
 
-- [ ] **Step 1: Flatten the banner**
+- [x] **Step 1: Flatten the banner**
 
 Find:
 
@@ -356,14 +356,14 @@ Replace with:
 
 (Drops the gradient in favor of solid `#25D366` with a slightly darker hover shade, the whileHover/whileTap scale animation, the `backdrop-blur-sm` icon chip, the three decorative white circles, and both shadows — keeps WhatsApp green, the two-line copy, and the "Chat Now" affordance with its small arrow-slide-on-hover, which is a subtle, purposeful micro-interaction rather than a "decorative flourish.")
 
-- [ ] **Step 2: Verify**
+- [x] **Step 2: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server: confirm the banner is solid WhatsApp green with sharp corners, no decorative circles, no scale animation on hover/tap (just a slightly darker green), and the link still opens WhatsApp.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/pages/Contact.tsx
@@ -389,7 +389,7 @@ EOF
 **Interfaces:**
 - Consumes: `buttonVariants` from `../components/ui/button-variants` (new import).
 
-- [ ] **Step 1: Flatten the form container and its highlight state**
+- [x] **Step 1: Flatten the form container and its highlight state**
 
 Find:
 
@@ -415,7 +415,7 @@ Replace with:
                                     <div className="w-10 h-10 rounded-[4px] bg-surface flex items-center justify-center">
 ```
 
-- [ ] **Step 2: Restyle the form heading, fields, and submit button**
+- [x] **Step 2: Restyle the form heading, fields, and submit button**
 
 Find:
 
@@ -515,7 +515,7 @@ and change to:
                                     </button>
 ```
 
-- [ ] **Step 3: Restyle the Business Hours sidebar card**
+- [x] **Step 3: Restyle the Business Hours sidebar card**
 
 Find:
 
@@ -588,7 +588,7 @@ Replace with:
 
 (Both schedule rows now share one flat treatment — the distinction between "open" and "closed" is carried by the text weight/color contrast alone, not a teal-vs-gray background split.)
 
-- [ ] **Step 4: Restyle the Quick Actions card — keep the WhatsApp row green, flatten the other two**
+- [x] **Step 4: Restyle the Quick Actions card — keep the WhatsApp row green, flatten the other two**
 
 Find:
 
@@ -694,7 +694,7 @@ Replace with:
 
 (The WhatsApp row is the only one of the three that keeps a brand color — a subtle green-tinted border/background instead of the previous saturated `green-50`/`green-100`. Email and Browse Products both flatten to the same neutral ink/graphite/border treatment as everything else.)
 
-- [ ] **Step 5: Restyle the "Follow Us" social card**
+- [x] **Step 5: Restyle the "Follow Us" social card**
 
 Find:
 
@@ -750,20 +750,20 @@ Replace with:
                             </div>
 ```
 
-- [ ] **Step 6: Add the `buttonVariants` import**
+- [x] **Step 6: Add the `buttonVariants` import**
 
 ```tsx
 import { buttonVariants } from '../components/ui/button-variants';
 ```
 
-- [ ] **Step 7: Verify**
+- [x] **Step 7: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server: confirm the form is flat-bordered (crimson border briefly when the highlight-on-scroll state triggers, via the "Send an Email" quick action), the submit button is solid crimson full-width, Business Hours rows are flat and neutral, Quick Actions shows one green-tinted WhatsApp row and two neutral rows, and Follow Us is a solid ink card with sharp-cornered icon buttons.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add src/pages/Contact.tsx
@@ -791,7 +791,7 @@ EOF
 
 **Interfaces:** none new.
 
-- [ ] **Step 1: Flatten the map frame**
+- [x] **Step 1: Flatten the map frame**
 
 Find:
 
@@ -817,7 +817,7 @@ Replace with:
 
 (The closing tags for the removed decorative-border `<div>` need to go too — find the two extra closing `</div>` tags right after the iframe that matched the removed wrapper, and remove one level of nesting to match. After this edit there should be exactly one wrapping `<div>` around the iframe, not three.)
 
-- [ ] **Step 2: Flatten the mobile location card**
+- [x] **Step 2: Flatten the mobile location card**
 
 Find:
 
@@ -887,14 +887,14 @@ Replace with:
                     </motion.div>
 ```
 
-- [ ] **Step 3: Verify**
+- [x] **Step 3: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server at desktop width: confirm the map has a thin flat border, no gradient ring. At mobile width: confirm the location card is flat-bordered with an ink "Directions" button.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/Contact.tsx
@@ -921,7 +921,7 @@ EOF
 
 **Correction found during execution:** this task's steps below propose wrapping each FAQ item in a `<motion.div>` around a plain `<details>`. That's unnecessary complexity — the *original* code already uses `motion.details` directly (framer-motion supports arbitrary custom elements via `motion.<tag>`), so the actual, simpler fix is to keep `motion.details` as the top-level element and just swap its className and its children's classNames to the flat/token treatment, with no extra wrapper div. The `Card`-vs-`<details>` incompatibility note below still applies (don't use the `Card` component here), but there's no need for a `<motion.div>` wrapper either.
 
-- [ ] **Step 1: Flatten the section wrapper and each FAQ item**
+- [x] **Step 1: Flatten the section wrapper and each FAQ item**
 
 Find:
 
@@ -1036,14 +1036,14 @@ Replace with:
 
 Each item uses a native `<details>`/`<summary>` element with `Card`'s exact flat-border className applied directly, rather than the `Card` component itself — `Card` (`src/components/ui/Card.tsx`) always renders a plain `<div>` with no polymorphic `as` prop, so it can't render a `<details>` element; using it here would silently break the accordion's expand/collapse behavior.
 
-- [ ] **Step 2: Verify**
+- [x] **Step 2: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
 
 Open the dev server: confirm the FAQ section background has no blur, each question is a flat-bordered box, and clicking a question still expands/collapses it (native `<details>` behavior) with the chevron rotating.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/pages/Contact.tsx
@@ -1068,7 +1068,7 @@ EOF
 
 **Interfaces:** none new (Task 4 already imported `buttonVariants`).
 
-- [ ] **Step 1: Flatten the closing CTA**
+- [x] **Step 1: Flatten the closing CTA**
 
 Find:
 
@@ -1137,7 +1137,7 @@ Replace with:
 
 (Drops the gradient-border-box pattern, `font-serif` heading, both buttons' shadow/hover-lift. "Explore Products" is ink-filled — not crimson, since this page's one primary crimson slot already belongs to the form's "Send Message" button — and WhatsApp keeps its green with the same darker-on-hover treatment used in Task 3's banner.)
 
-- [ ] **Step 2: Verify**
+- [x] **Step 2: Verify**
 
 Run: `npx tsc -b --noEmit` — expect no errors.
 Run: `npm run build` — expect success.
@@ -1145,7 +1145,7 @@ Run: `npx eslint src/pages/Contact.tsx` — expect no new errors.
 
 Open the dev server and read through the whole Contact page top to bottom at mobile and desktop widths: hero, quick-contact cards, WhatsApp banner, form + sidebar, map, FAQ, closing CTA — confirm no leftover gradients, backdrop-blur, heavy shadows, or stock blue/purple/amber/teal/green colors anywhere except the WhatsApp-branded elements, and that exactly one button on the page (the form's "Send Message") is crimson.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/pages/Contact.tsx
