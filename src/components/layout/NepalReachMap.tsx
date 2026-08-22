@@ -29,9 +29,12 @@ export function NepalReachMap() {
 
     return (
         <figure className="m-0">
-            {/* Tighter padding on small screens — Nepal's 1.74:1 shape leaves the
-                map short, so every pixel of width is worth reclaiming. */}
-            <div className="relative mx-auto w-full max-w-3xl overflow-hidden rounded-[4px] border border-none bg-paper p-2 sm:p-6">
+            {/* Full-bleed below sm. Nepal's 1.74:1 shape makes the map short, so
+                on a phone it needs the whole viewport to stay legible. -mx-12
+                (48px) exactly cancels the two paddings above it at this
+                breakpoint: Layout's main px-8 (32px) + the section's px-4 (16px).
+                If either of those changes, this number has to change with it. */}
+            <div className="relative -mx-12 w-auto overflow-hidden border-none bg-paper p-0 sm:mx-auto sm:w-full sm:max-w-3xl sm:rounded-[4px] sm:p-6">
                 <svg
                     viewBox={`0 0 ${NEPAL_VIEWBOX.width} ${NEPAL_VIEWBOX.height}`}
                     className="block h-auto w-full"
