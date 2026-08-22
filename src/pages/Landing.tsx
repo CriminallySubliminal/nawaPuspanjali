@@ -1,68 +1,21 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import * as MarqueeModule from 'react-fast-marquee';
-// react-fast-marquee's CJS bundle omits the __esModule interop flag, so under
-// SSR's Node-based module resolution the default import can end up wrapped in
-// one or more extra `.default` layers instead of resolving to the component
-// directly. Unwrap until we hit an actual function, however deep that is.
-function unwrapDefault<T>(mod: unknown): T {
-    let value = mod;
-    while (value && typeof value !== 'function' && typeof value === 'object' && 'default' in value) {
-        value = (value as { default: unknown }).default;
-    }
-    return value as T;
-}
-const Marquee = unwrapDefault<typeof MarqueeModule.default>(MarqueeModule);
+import { motion } from 'framer-motion';
 import { buttonVariants } from '../components/ui/button-variants';
 import { Card } from '../components/ui/Card';
 import CountUp from '../components/CountUp';
 import UnifiedFeaturesSection from '../components/layout/UnifiedFeaturesSection';
 import NepalReachMap from '../components/layout/NepalReachMap';
+import HeroNotebook from '../components/layout/HeroNotebook';
 import { About } from './About';
 import pathsalaLogo from '../assets/images/logos/pathsala.png?w=300&format=webp';
 import puspanjaliPlusLogo from '../assets/images/logos/puspanjali.png?w=300&format=webp';
 import ruffLogo from '../assets/images/logos/ruff_copy.png?w=300&format=webp';
 import bulletPlusLogo from '../assets/images/logos/bullet_plus.png?w=300&format=webp';
 
-// Facility images for the slideshow
-import facility1 from '../assets/images/photos/factory-1.webp?w=1600&format=webp';
-import facility2 from '../assets/images/photos/factory-2.webp?w=1600&format=webp';
-import facility3 from '../assets/images/photos/factory-3.webp?w=1600&format=webp';
-import facility4 from '../assets/images/photos/factory-4.webp?w=1600&format=webp';
-import facility5 from '../assets/images/photos/factory-5.webp?w=1600&format=webp';
-import facilityFront from '../assets/images/photos/front.webp?w=1600&format=webp';
-import warehouse1 from '../assets/images/photos/warehouse-1.webp?w=1600&format=webp';
-import warehouse2 from '../assets/images/photos/warehouse-2.webp?w=1600&format=webp';
-import warehouse3 from '../assets/images/photos/warehouse-3.webp?w=1600&format=webp';
-
-// All facility images in a single slideshow
-const facilityImages = [
-    { src: facilityFront, label: 'Our Facility' },
-    { src: facility1, label: 'Production Line' },
-    { src: facility2, label: 'Manufacturing Unit' },
-    { src: facility3, label: 'Quality Control' },
-    { src: facility4, label: 'Printing Section' },
-    { src: facility5, label: 'Finishing Area' },
-    { src: warehouse1, label: 'Warehouse' },
-    { src: warehouse2, label: 'Storage Facility' },
-    { src: warehouse3, label: 'Distribution Center' },
-];
-
-
 /**
- * Modern landing page with animated hero and feature sections.
+ * Landing page.
  */
 export function Landing() {
-    const [currentSlide, setCurrentSlide] = useState(0);
-
-    // Auto-advance slideshows (staggered timers)
-    // Auto-advance the single background slideshow
-    useEffect(() => {
-        const t1 = setInterval(() => setCurrentSlide((p) => (p + 1) % facilityImages.length), 4000);
-        return () => { clearInterval(t1); };
-    }, []);
-
     return (
         <div>
             {/* ===== Hero ===== */}
@@ -99,40 +52,13 @@ export function Landing() {
                             initial={{ opacity: 0, scale: 0.97 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.6, delay: 0.15 }}
-                            className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-[4px] border border-border lg:max-w-none"
+                            className="mx-auto w-full max-w-md lg:max-w-none"
                         >
-                            <AnimatePresence mode="wait">
-                                <motion.img
-                                    key={`hero-${currentSlide}`}
-                                    src={facilityImages[currentSlide].src}
-                                    alt={facilityImages[currentSlide].label}
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    transition={{ duration: 0.8 }}
-                                    className="absolute inset-0 h-full w-full object-cover"
-                                />
-                            </AnimatePresence>
-                            <div className="absolute bottom-4 left-4 bg-ink/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-paper">
-                                {facilityImages[currentSlide].label}
-                            </div>
+                            <HeroNotebook />
                         </motion.div>
                     </div>
                 </div>
             </section>
-
-
-            {/* ===== LOGO MARQUEE SECTION ===== */}
-            <section className="w-full bg-paper py-12 md:py-20">
-                <Marquee speed={30} className="py-2">
-                    {logos.map((logo, index) => (
-                        <div key={index} className="mx-8 w-32 md:mx-20 md:w-54">
-                            <img src={logo.img} alt={logo.name} />
-                        </div>
-                    ))}
-                </Marquee>
-            </section>
-
 
 
             {/* Unified Features & Quality Section */}
@@ -199,7 +125,7 @@ export function Landing() {
                                     {(() => {
                                         const numericMatch = stat.value.match(/(\d+)(.*)/);
                                         if (numericMatch) {
-                                            const [_, number, suffix] = numericMatch;
+                                            const [, number, suffix] = numericMatch;
                                             return (
                                                 <>
                                                     <CountUp
@@ -310,13 +236,6 @@ const stats = [
     { value: '100%', label: 'Quality Tested' },
     { value: 'Nepal', label: 'Proudly Made In' },
 ];
-
-const logos = [
-    { name: 'Pathsala', img: pathsalaLogo },
-    { name: 'Puspanjali', img: puspanjaliPlusLogo },
-    { name: 'Ruff', img: ruffLogo },
-    { name: 'Bullet Plus', img: bulletPlusLogo },
-]
 
 export default Landing;
 
