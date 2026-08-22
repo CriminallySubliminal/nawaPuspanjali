@@ -20,8 +20,8 @@ export function NotebookCard({ notebook, index = 0, variant = 'default' }: Noteb
 
     return (
         <motion.article
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: index * 0.08 }}
             className={`group h-full ${isCompact ? 'w-24 xs:w-28 sm:w-32' : ''}`}
         >
