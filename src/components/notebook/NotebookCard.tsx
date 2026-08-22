@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import type { Product } from '../../data/catalog';
 import { getCoverImage } from '../../data/covers';
@@ -6,7 +5,6 @@ import { Card } from '../ui/Card';
 
 interface NotebookCardProps {
     notebook: Product;
-    index?: number;
     variant?: 'default' | 'compact';
 }
 
@@ -14,17 +12,12 @@ interface NotebookCardProps {
  * Premium notebook card showing preview of variants.
  * Displays first variant's front cover by default.
  */
-export function NotebookCard({ notebook, index = 0, variant = 'default' }: NotebookCardProps) {
+export function NotebookCard({ notebook, variant = 'default' }: NotebookCardProps) {
     const isCompact = variant === 'compact';
     const cover = getCoverImage(notebook.slug);
 
     return (
-        <motion.article
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: index * 0.08 }}
-            className={`group h-full ${isCompact ? 'w-24 xs:w-28 sm:w-32' : ''}`}
-        >
+        <article className={`group h-full ${isCompact ? 'w-24 xs:w-28 sm:w-32' : ''}`}>
             <Link to={`/notebooks/${notebook.slug}`} className="block h-full">
                 <Card className={`flex h-full flex-col overflow-hidden p-0 ${isCompact ? 'p-1' : ''}`}>
                 {/* Cover image container */}
@@ -63,7 +56,7 @@ export function NotebookCard({ notebook, index = 0, variant = 'default' }: Noteb
                 </div>
                 </Card>
             </Link>
-        </motion.article>
+        </article>
     );
 }
 
