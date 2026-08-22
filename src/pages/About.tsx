@@ -307,8 +307,27 @@ export function About() {
                             </motion.div>
                         </div>
 
-                        {/* Connector */}
-                        <div className="mx-auto h-16 w-px bg-border" />
+                        {/* Connector: static hierarchy tree linking founder to the 4 directors */}
+                        <div className="hidden lg:block">
+                            {/* Stem down from the founder, with a node marking his connection point */}
+                            <div className="relative mx-auto h-10 w-px bg-graphite/30">
+                                <span className="absolute -top-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-ink" />
+                            </div>
+
+                            {/* Horizontal bar + 4 drops, aligned to the same grid as the director cards below */}
+                            <div className="grid grid-cols-4 gap-8">
+                                {[0, 1, 2, 3].map((i) => (
+                                    <div key={i} className="relative h-8">
+                                        <div
+                                            className={`absolute top-0 h-px bg-graphite/30 ${i === 0 ? 'left-1/2 right-0' : i === 3 ? 'left-0 right-1/2' : 'inset-x-0'
+                                                }`}
+                                        />
+                                        <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-graphite/30" />
+                                        <span className="absolute -bottom-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-ink" />
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
 
                         {/* Level 2: The Partners */}
                         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 pt-8">
