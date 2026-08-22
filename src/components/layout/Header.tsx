@@ -1,16 +1,17 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import companyLogo from '../../assets/images/logos/company_logo.png?w=300&format=webp';
 
 /**
- * Premium sticky navbar with glassmorphism effect.
- * Adds shadow and blur on scroll for elevated feel.
+ * Sticky navbar. A single shared pill slides between nav links — because it
+ * animates from its own previous position, the travel direction is always
+ * correct without tracking hover order by hand.
  */
 export function Header() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-    const [lastHoveredIndex, setLastHoveredIndex] = useState<number | null>(null);
+    const prefersReducedMotion = useReducedMotion();
     const location = useLocation();
 
     const navItems = [
@@ -37,13 +38,6 @@ export function Header() {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-
-    // Track last hovered to determine return direction
-    useEffect(() => {
-        if (hoveredIndex !== null) {
-            setLastHoveredIndex(hoveredIndex);
-        }
-    }, [hoveredIndex]);
 
     return (
         <motion.header
@@ -77,87 +71,49 @@ export function Header() {
 
                     {/* Desktop Navigation */}
                     <nav
-                        className="hidden lg:flex items-center gap-2"
+                        className="hidden lg:flex items-center gap-1"
                         aria-label="Main navigation"
                         onMouseLeave={() => setHoveredIndex(null)}
                     >
-                        {navItems.map((item, idx) => (
-                            <NavLink
-                                key={item.path}
-                                href={item.path}
-                                label={item.label}
-                                isActive={activeIndex === idx}
-                                currentIndex={idx}
-                                hoveredIndex={hoveredIndex}
-                                lastHoveredIndex={lastHoveredIndex}
-                                onHover={setHoveredIndex}
-                            />
-                        ))}
+                        {navItems.map((item, idx) => {
+                            const isActive = activeIndex === idx;
+                            // The pill follows the pointer; with nothing hovered it rests
+                            // on the current page.
+                            const hasPill = hoveredIndex === null ? isActive : hoveredIndex === idx;
+
+                            return (
+                                <Link
+                                    key={item.path}
+                                    to={item.path}
+                                    onMouseEnter={() => setHoveredIndex(idx)}
+                                    aria-current={isActive ? 'page' : undefined}
+                                    className="relative rounded-[4px] px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
+                                >
+                                    {hasPill && (
+                                        <motion.span
+                                            layoutId="nav-pill"
+                                            className="absolute inset-0 rounded-[4px] bg-surface"
+                                            transition={
+                                                prefersReducedMotion
+                                                    ? { duration: 0 }
+                                                    : { type: 'spring', stiffness: 420, damping: 36 }
+                                            }
+                                        />
+                                    )}
+                                    <span
+                                        className={`relative z-10 transition-colors duration-200 ${isActive ? 'text-crimson' : 'text-ink-light hover:text-ink'
+                                            }`}
+                                    >
+                                        {item.label}
+                                    </span>
+                                </Link>
+                            );
+                        })}
                     </nav>
 
                 </div>
             </div>
         </motion.header>
-    );
-}
-
-interface NavLinkProps {
-    href: string;
-    isActive: boolean;
-    label: string;
-    currentIndex: number;
-    hoveredIndex: number | null;
-    lastHoveredIndex: number | null;
-    onHover: (idx: number | null) => void;
-}
-
-function NavLink({ href, isActive, label, currentIndex, hoveredIndex, lastHoveredIndex, onHover }: NavLinkProps) {
-    const isHovered = hoveredIndex === currentIndex;
-    const isShowing = (isActive && hoveredIndex === null) || isHovered;
-
-    // Determine transform origin based on direction
-    let originX = 0; // default left
-
-    if (isActive && hoveredIndex !== null && hoveredIndex !== currentIndex) {
-        // Active link collapsing because someone else is hovered
-        originX = hoveredIndex > currentIndex ? 1 : 0;
-    } else if (isActive && hoveredIndex === null && lastHoveredIndex !== null) {
-        // Active link returning from a hover
-        originX = lastHoveredIndex > currentIndex ? 1 : 0;
-    } else {
-        // Generic entry (always from left to right as requested)
-        originX = 0;
-    }
-
-    return (
-        <Link
-            to={href}
-            className="relative px-4 py-2 text-sm font-medium transition-colors group flex items-center"
-            onMouseEnter={() => onHover(currentIndex)}
-        >
-            <span className="relative">
-                <span className={`transition-colors duration-500 ${isActive ? 'text-crimson' : 'text-ink-light hover:text-ink'}`}>
-                    {label}
-                </span>
-
-                <motion.div
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-crimson rounded-full shadow-[0_0_8px_rgba(179,18,43,0.4)]"
-                    initial={false}
-                    animate={{
-                        scaleX: isShowing ? 1 : 0,
-                        opacity: isShowing ? 1 : 0
-                    }}
-                    style={{ originX }}
-                    transition={{
-                        type: "spring",
-                        stiffness: 200,
-                        damping: 40,
-                        mass: 1.2,
-                        delay: isHovered ? 0.25 : 0 // Hover delay remains
-                    }}
-                />
-            </span>
-        </Link>
     );
 }
 

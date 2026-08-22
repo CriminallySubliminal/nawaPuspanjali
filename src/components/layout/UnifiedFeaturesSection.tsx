@@ -1,20 +1,28 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { Leaf, Recycle, GraduationCap, Sun, Sprout } from 'lucide-react';
 import { Card } from '../ui/Card';
+import { brands, products } from '../../data/catalog';
+import { getCoverImage } from '../../data/covers';
+import warehouseImg from '../../assets/images/photos/warehouse-2.webp?w=1600&format=webp';
+import facilityImg from '../../assets/images/photos/front.webp?w=800&format=webp';
+
+/** One representative cover per brand, so the stack actually shows the range. */
+const coverStack = brands.flatMap((brand) => {
+    const product = products.find((p) => p.brand === brand.slug);
+    return product ? [{ name: brand.name, cover: getCoverImage(product.slug) }] : [];
+});
+
+/** Real copybook ruling: a rule every 28px, matching the text's line-height. */
+const ruledPaper = {
+    backgroundImage:
+        'repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--color-border) 27px, var(--color-border) 28px)',
+    backgroundPosition: '0 6px',
+};
 
 export default function UnifiedFeaturesSection() {
     return (
-        <section className="bg-transparent relative overflow-hidden">
-            {/* Background Texture */}
-            <div className="absolute inset-0 opacity-[0.03]"
-                style={{
-                    backgroundImage: `radial-gradient(#444 1px, transparent 1px)`,
-                    backgroundSize: '32px 32px'
-                }}
-            />
-
+        <section className="w-full bg-surface py-16 md:py-24">
             <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
@@ -23,12 +31,9 @@ export default function UnifiedFeaturesSection() {
                     transition={{ duration: 0.6 }}
                     className="mb-10 md:mb-16 text-center max-w-4xl mx-auto"
                 >
-                    {/* <span className="text-brand-deep font-bold tracking-wider uppercase text-sm mb-4 inline-block">
-                        Why Puspanjali
-                    </span> */}
                     <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-ink leading-tight mb-6">
                         Quality You Can <br />
-                        <span className="text-graphite">Feel & Trust</span>
+                        <span className="text-graphite">Feel &amp; Trust</span>
                     </h2>
                     <p className="text-lg text-graphite max-w-2xl mx-auto leading-relaxed">
                         Built on principles of quality, reliability, and thoughtful design.
@@ -36,16 +41,28 @@ export default function UnifiedFeaturesSection() {
                     </p>
                 </motion.div>
 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 md:gap-6 auto-rows-[minmax(140px,auto)] md:auto-rows-[minmax(200px,auto)]">
-                    {/* --- Row 1: Original Features --- */}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 md:gap-6 auto-rows-[minmax(140px,auto)] md:auto-rows-[minmax(210px,auto)]">
+                    {/* --- Row 1 --- */}
 
-                    {/* Feature 1: Quality Assured */}
-                    <Card className="p-6 md:p-8">
-                        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-[4px] bg-surface md:mb-6 md:h-14 md:w-14">
-                            <svg className="h-5 w-5 text-ink md:h-7 md:w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                            </svg>
-                        </div>
+                    {/* Quality Assured — the spec sheet every batch is checked against */}
+                    <Card className="flex flex-col p-6 md:p-8">
+                        <dl className="mb-5 md:mb-6">
+                            {[
+                                ['Paper', '70–100 GSM'],
+                                ['Binding', 'Flat-lay tested'],
+                                ['Edges', 'Precision cut'],
+                            ].map(([spec, value]) => (
+                                <div
+                                    key={spec}
+                                    className="flex items-baseline justify-between border-b border-border py-1.5 last:border-b-0"
+                                >
+                                    <dt className="text-[10px] font-semibold uppercase tracking-widest text-graphite">
+                                        {spec}
+                                    </dt>
+                                    <dd className="text-xs font-semibold text-ink">{value}</dd>
+                                </div>
+                            ))}
+                        </dl>
                         <h3 className="mb-1 text-base font-semibold text-ink md:mb-3 md:text-xl">
                             Quality Assured
                         </h3>
@@ -54,12 +71,23 @@ export default function UnifiedFeaturesSection() {
                         </p>
                     </Card>
 
-                    {/* Feature 2: Wide Selection */}
-                    <Card className="p-6 md:p-8">
-                        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-[4px] bg-surface md:mb-6 md:h-14 md:w-14">
-                            <svg className="h-5 w-5 text-ink md:h-7 md:w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                            </svg>
+                    {/* Wide Selection — one real cover per brand */}
+                    <Card className="flex flex-col p-6 md:p-8">
+                        <div className="mb-5 flex md:mb-6" aria-hidden="true">
+                            {coverStack.map(({ name, cover }, i) => (
+                                <div
+                                    key={name}
+                                    className="h-24 w-[4.5rem] shrink-0 overflow-hidden rounded-[2px] border border-border bg-paper"
+                                    style={{ marginLeft: i === 0 ? 0 : '-1.5rem', zIndex: i }}
+                                >
+                                    <img
+                                        src={cover.img.src}
+                                        alt=""
+                                        loading="lazy"
+                                        className="h-full w-full object-cover"
+                                    />
+                                </div>
+                            ))}
                         </div>
                         <h3 className="mb-1 text-base font-semibold text-ink md:mb-3 md:text-xl">
                             Wide Selection
@@ -69,13 +97,15 @@ export default function UnifiedFeaturesSection() {
                         </p>
                     </Card>
 
-                    {/* Feature 3: Made in Nepal */}
-                    <Card className="col-span-1 p-6 sm:col-span-2 md:col-span-1 md:p-8">
-                        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-[4px] bg-surface md:mb-6 md:h-14 md:w-14">
-                            <svg className="h-5 w-5 text-ink md:h-7 md:w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
+                    {/* Made in Nepal — the actual building */}
+                    <Card className="col-span-1 flex flex-col p-6 sm:col-span-2 md:col-span-1 md:p-8">
+                        <div className="mb-5 h-24 overflow-hidden rounded-[2px] border border-border md:mb-6">
+                            <img
+                                src={facilityImg}
+                                alt="The Nawa Puspanjali facility in Jyamire, Chitwan"
+                                loading="lazy"
+                                className="h-full w-full object-cover"
+                            />
                         </div>
                         <h3 className="mb-1 text-base font-semibold text-ink md:mb-3 md:text-xl">
                             Made in Nepal
@@ -85,65 +115,97 @@ export default function UnifiedFeaturesSection() {
                         </p>
                     </Card>
 
-                    {/* --- Row 2 & 3: Quality Section Items --- */}
+                    {/* --- Rows 2 & 3 --- */}
 
-                    {/* Quality 1: Eco-Conscious (Large 2x2) */}
-                    <Card className="relative hidden overflow-hidden p-6 sm:p-8 md:col-span-2 md:row-span-2 md:block md:p-14">
-                        <div className="relative z-10 flex h-full flex-col justify-between">
-                            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-[4px] bg-surface text-ink">
-                                <Leaf className="h-8 w-8" />
-                            </div>
-                            <div>
-                                <h3 className="mb-2 text-xl font-bold text-ink md:mb-4 md:text-3xl">Eco-Conscious Sourcing</h3>
-                                <p className="max-w-md text-sm leading-relaxed text-graphite md:text-lg">
-                                    We source our paper from certified sustainable forests. Every notebook you buy contributes to a greener, healthier planet for future generations.
-                                </p>
-                            </div>
+                    {/* Eco-Conscious (2x2) — real paper stock, shot in our own warehouse */}
+                    <Card className="hidden overflow-hidden p-0 md:col-span-2 md:row-span-2 md:flex md:flex-col">
+                        <div className="min-h-0 flex-1 overflow-hidden border-b border-border">
+                            <img
+                                src={warehouseImg}
+                                alt="Paper stock held at the Nawa Puspanjali warehouse"
+                                loading="lazy"
+                                className="h-full w-full object-cover"
+                            />
                         </div>
-                        <Sprout className="absolute -bottom-10 -right-10 h-64 w-64 text-surface" />
+                        <div className="p-8 md:p-10">
+                            <h3 className="mb-2 text-xl font-bold text-ink md:mb-3 md:text-3xl">Eco-Conscious Sourcing</h3>
+                            <p className="max-w-md text-sm leading-relaxed text-graphite md:text-base">
+                                We source our paper from certified sustainable forests. Every notebook you buy contributes to a greener, healthier planet for future generations.
+                            </p>
+                        </div>
                     </Card>
 
-                    {/* Quality 2: Recyclable (Tall 1x2) */}
-                    <Card className="hidden flex-col p-6 sm:p-8 md:row-span-2 md:flex md:h-full md:p-10">
-                        <div className="mb-auto flex h-14 w-14 items-center justify-center rounded-[4px] bg-surface text-ink">
-                            <Recycle className="h-7 w-7" />
+                    {/* Recyclable (1x2) — the number carries the card */}
+                    <Card className="hidden flex-col justify-between p-6 sm:p-8 md:row-span-2 md:flex md:h-full md:p-10">
+                        <div className="flex flex-col gap-1.5" aria-hidden="true">
+                            {[100, 88, 76, 64].map((width) => (
+                                <span
+                                    key={width}
+                                    className="block h-px bg-border"
+                                    style={{ width: `${width}%` }}
+                                />
+                            ))}
                         </div>
-                        <div className="mt-4 md:mt-8">
-                            <h3 className="mb-1 text-lg font-bold text-ink md:mb-2 md:text-2xl">100% Recyclable</h3>
-                            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-graphite md:mb-4">Sustainability First</p>
+                        <div className="mt-8">
+                            <p className="text-5xl font-semibold leading-none tracking-tight text-ink md:text-6xl">100%</p>
+                            <h3 className="mt-3 text-lg font-bold text-ink md:text-2xl">Recyclable</h3>
+                            <p className="mb-2 mt-1 text-xs font-bold uppercase tracking-widest text-graphite md:mb-4">
+                                Sustainability First
+                            </p>
                             <p className="text-sm text-graphite md:text-base">
                                 Closing the loop on waste. Our materials are chosen to be fully recyclable.
                             </p>
                         </div>
                     </Card>
 
-                    {/* --- Row 4: Final Quality Items --- */}
+                    {/* --- Row 4 --- */}
 
-                    {/* Quality 3: Premium Finish (Wide 2x1) */}
-                    <Card className="hidden flex-col items-center gap-4 p-6 sm:p-8 md:col-span-2 md:flex md:flex-row md:gap-8 md:p-12">
+                    {/* Premium Finish (2x1) — the signature: our actual ruled surface */}
+                    <Card className="hidden flex-col items-stretch gap-6 p-6 sm:p-8 md:col-span-2 md:flex md:flex-row md:items-center md:gap-8 md:p-10">
                         <div className="flex-1">
-                            <div className="mb-4 flex items-center gap-3">
-                                <div className="rounded-[4px] bg-surface p-2 text-ink">
-                                    <GraduationCap className="h-6 w-6" />
-                                </div>
-                                <h3 className="text-lg font-bold text-ink md:text-2xl">Premium Finish</h3>
-                            </div>
+                            <h3 className="mb-3 text-lg font-bold text-ink md:text-2xl">Premium Finish</h3>
                             <p className="text-sm leading-relaxed text-graphite md:text-base">
                                 Experience the smoothness of high-GSM paper designed for bleed-resistance. Perfect for fountain pens, gel pens, and pencils alike.
                             </p>
                         </div>
-                        <div className="relative flex h-24 w-full items-center justify-center overflow-hidden rounded-[4px] border border-border md:h-full md:w-1/3">
-                            <span className="font-mono text-xs uppercase tracking-widest text-graphite">Smooth Texture</span>
+                        <div
+                            className="relative h-full min-h-[8.75rem] w-full overflow-hidden rounded-[2px] border border-border bg-paper md:w-[45%]"
+                            style={ruledPaper}
+                            aria-hidden="true"
+                        >
+                            {/* the margin rule, exactly where a copybook puts it */}
+                            <span className="absolute inset-y-0 left-10 w-px bg-crimson/50" />
+                            {/* pt puts the baseline ~2px above each rule, so the text rests on the line */}
+                            <p className="pl-[3.25rem] pr-4 pt-[13px] text-[13px] leading-[28px] text-ink">
+                                No bleed-through.
+                                <br />
+                                No show-through.
+                                <br />
+                                <span className="text-graphite">Just clean lines.</span>
+                            </p>
                         </div>
                     </Card>
 
-                    {/* Quality 4: Whiter & Brighter (Standard 1x1) */}
-                    <Card className="hidden p-6 sm:p-8 md:block md:p-10">
-                        <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-[4px] bg-surface text-ink">
-                            <Sun className="h-7 w-7" />
+                    {/* Whiter & Brighter (1x1) — show the difference instead of claiming it */}
+                    <Card className="hidden flex-col p-6 sm:p-8 md:flex md:p-8">
+                        <div className="mb-5 grid grid-cols-2 gap-2 md:mb-6" aria-hidden="true">
+                            {[
+                                { label: 'Standard', tone: '#e8e5dd' },
+                                { label: 'Ours', tone: '#fdfffc' },
+                            ].map(({ label, tone }) => (
+                                <div key={label}>
+                                    <div
+                                        className="h-16 w-full rounded-[2px] border border-border"
+                                        style={{ backgroundColor: tone }}
+                                    />
+                                    <p className="mt-2 text-[10px] font-semibold uppercase tracking-widest text-graphite">
+                                        {label}
+                                    </p>
+                                </div>
+                            ))}
                         </div>
-                        <h3 className="mb-1 text-lg font-bold text-ink md:mb-2 md:text-2xl">Whiter & Brighter</h3>
-                        <p className="text-sm text-graphite md:text-base">
+                        <h3 className="mb-1 text-lg font-bold text-ink md:mb-2 md:text-xl">Whiter &amp; Brighter</h3>
+                        <p className="text-sm text-graphite">
                             High brightness for high contrast. Your notes stay legible and vivid.
                         </p>
                     </Card>
