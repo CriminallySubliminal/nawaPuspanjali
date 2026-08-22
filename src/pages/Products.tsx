@@ -186,7 +186,7 @@ export function Products() {
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         exit={{ opacity: 0 }}
-                                        className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4"
+                                        className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4"
                                     >
                                         {filteredResults.map((product) => (
                                             <NotebookCard key={product.id} notebook={product} />

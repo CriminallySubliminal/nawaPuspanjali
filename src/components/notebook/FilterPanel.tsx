@@ -15,8 +15,8 @@ interface FilterPanelProps {
 
 function filterOptionClass(selected: boolean) {
     return cn(
-        'rounded-[4px] border px-3 py-1.5 text-left text-sm font-semibold transition-colors',
-        selected ? 'border-ink bg-ink text-paper' : 'border-border bg-paper text-ink hover:border-ink'
+        'w-full rounded-[4px] px-3 py-2 text-left text-sm font-semibold transition-colors',
+        selected ? 'bg-ink text-paper' : 'bg-surface text-ink hover:bg-border/70'
     );
 }
 
@@ -52,7 +52,7 @@ export function FilterPanel({
             {availableTypes.length > 0 && (
                 <div>
                     <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-graphite">Type</h3>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="grid grid-cols-2 gap-2">
                         {availableTypes.map((type) => (
                             <button
                                 key={type.slug}
@@ -70,7 +70,7 @@ export function FilterPanel({
             {availableSizes.length > 0 && (
                 <div>
                     <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-graphite">Size</h3>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="grid grid-cols-2 gap-2">
                         {availableSizes.map((size) => (
                             <button
                                 key={size.slug}
@@ -78,9 +78,9 @@ export function FilterPanel({
                                 onClick={() => onSelectSize(size.slug)}
                                 className={filterOptionClass(selectedSizeSlug === size.slug)}
                             >
-                                {size.name}
-                                <span className="ml-1 font-normal opacity-60">
-                                    ({size.width}x{size.height} {size.unit})
+                                <span className="block">{size.name}</span>
+                                <span className="block text-xs font-normal opacity-60">
+                                    {size.width}x{size.height} {size.unit}
                                 </span>
                             </button>
                         ))}

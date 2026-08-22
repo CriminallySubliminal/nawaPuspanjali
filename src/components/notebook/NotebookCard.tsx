@@ -28,7 +28,7 @@ export function NotebookCard({ notebook, index = 0, variant = 'default' }: Noteb
             <Link to={`/notebooks/${notebook.slug}`} className="block h-full">
                 <Card className={`flex h-full flex-col overflow-hidden p-0 ${isCompact ? 'p-1' : ''}`}>
                 {/* Cover image container */}
-                <div className={`relative overflow-hidden bg-warm-gray/30 rounded-md ${isCompact ? 'aspect-[3/4]' : 'aspect-[4/5]'}`}>
+                <div className={`relative overflow-hidden bg-surface rounded-md ${isCompact ? 'aspect-[3/4]' : 'aspect-[4/5]'}`}>
                     <picture>
                         {Object.entries(cover.sources).map(([format, srcset]) => (
                             <source key={format} srcSet={srcset} type={format} />
@@ -39,31 +39,19 @@ export function NotebookCard({ notebook, index = 0, variant = 'default' }: Noteb
                             height={cover.img.h}
                             alt={notebook.name}
                             loading="lazy"
-                            className="absolute inset-0 w-full h-full object-cover"
+                            className={`absolute inset-0 w-full h-full ${isCompact ? 'object-cover' : 'object-contain p-3'}`}
                         />
                     </picture>
                 </div>
 
                 {/* Info */}
                 <div className={`${isCompact ? 'p-1.5' : 'p-4'} flex flex-col flex-grow`}>
-                    <div className={`${isCompact ? 'mb-1' : 'mb-3'} flex-grow`}>
-                        <h4 className={`${isCompact ? 'text-[10px] leading-tight' : 'text-base mb-3'} font-bold text-charcoal line-clamp-2 group-hover:text-brand-deep transition-colors`}>
-                            {notebook.name}
-                        </h4>
-
-                        {!isCompact && (
-                            <div className="flex flex-wrap gap-1.5 mb-3">
-                                {notebook.sizes.slice(0, 4).map(sizeSlug => (
-                                    <span key={sizeSlug} className="text-[9px] text-md tracking-tight font-semibold bg-ivory px-2 py-1 rounded-md text-graphite border border-warm-gray-dark/30 shadow-sm">
-                                        {sizeSlug}
-                                    </span>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+                    <h4 className={`${isCompact ? 'text-[10px] leading-tight' : 'flex-grow text-base'} font-bold text-ink line-clamp-2 group-hover:text-crimson transition-colors`}>
+                        {notebook.name}
+                    </h4>
 
                     {!isCompact && (
-                        <div className="mt-auto flex items-center justify-between border-t border-border pt-3 text-xs font-bold text-ink">
+                        <div className="mt-3 flex items-center justify-between border-t border-border pt-3 text-xs font-bold text-ink">
                             <span>View Details</span>
                             <div className="flex h-6 w-6 items-center justify-center rounded-[4px] bg-ink text-paper transition-colors duration-200">
                                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
