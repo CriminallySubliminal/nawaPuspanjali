@@ -8,7 +8,8 @@
     "validate:catalog": "tsx scripts/validate-catalog.ts",
     "build": "npm run validate:catalog && tsc -b && vite-react-ssg build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:map": "tsx scripts/build-nepal-map.ts"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

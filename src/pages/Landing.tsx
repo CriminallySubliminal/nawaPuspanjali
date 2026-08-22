@@ -18,6 +18,7 @@ import { buttonVariants } from '../components/ui/button-variants';
 import { Card } from '../components/ui/Card';
 import CountUp from '../components/CountUp';
 import UnifiedFeaturesSection from '../components/layout/UnifiedFeaturesSection';
+import NepalReachMap from '../components/layout/NepalReachMap';
 import { About } from './About';
 import pathsalaLogo from '../assets/images/logos/pathsala.png?w=300&format=webp';
 import puspanjaliPlusLogo from '../assets/images/logos/puspanjali.png?w=300&format=webp';
@@ -233,13 +234,13 @@ export function Landing() {
                         transition={{ duration: 0.5 }}
                         className="text-center"
                     >
-                        <span className="inline-flex items-center gap-2 px-4 py-2 bg-brand-darkest/5 text-brand-darkest/80 text-sm font-medium rounded-full mb-4 border border-brand-darkest/10">
-                            <svg className="w-4 h-4 text-brand-deep" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <span className="mb-4 inline-flex items-center gap-2 rounded-[4px] border border-border bg-surface px-4 py-2 text-sm font-medium text-graphite">
+                            <svg className="w-4 h-4 text-crimson" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             Our Reach Across Nepal
                         </span>
-                        <h2 className="text-3xl md:text-4xl font-bold text-charcoal mb-4">
+                        <h2 className="text-3xl md:text-4xl font-bold text-ink mb-4">
                             Distributing Nationwide
                         </h2>
                         <p className="text-graphite text-lg max-w-2xl mx-auto">
@@ -248,71 +249,24 @@ export function Landing() {
                     </motion.div>
                 </div>
 
-                {/* Districts Summary */}
+                {/* Reach map */}
                 <div className="px-4 sm:px-6 lg:px-12">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="mx-auto flex max-w-3xl flex-col items-center gap-6 rounded-[4px] border border-border bg-paper p-8 text-center"
                     >
-                        <div className="flex h-16 w-16 items-center justify-center rounded-[4px] bg-surface text-ink">
-                            <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 className="mb-2 text-xl font-bold text-ink">Nationwide Coverage</h3>
-                            <p className="leading-relaxed text-graphite">
-                                We are proud to distribute our premium notebooks to every corner of Nepal, reaching students and professionals across all <strong className="text-ink">77 districts</strong>.
-                            </p>
-                        </div>
-                        <div className="h-px w-full bg-border" />
-                        <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-                            <span className="flex items-center gap-2 text-sm font-medium text-graphite">
-                                <span className="h-1.5 w-1.5 rounded-full bg-crimson" />
-                                Mechi to Mahakali
-                            </span>
-                            <span className="flex items-center gap-2 text-sm font-medium text-graphite">
-                                <span className="h-1.5 w-1.5 rounded-full bg-ink" />
-                                Himal to Terai
-                            </span>
-                        </div>
+                        <NepalReachMap />
                     </motion.div>
+
+                    <p className="mx-auto mt-8 max-w-2xl text-center leading-relaxed text-graphite">
+                        We are proud to distribute our premium notebooks to every corner of Nepal,
+                        reaching students and professionals across all{' '}
+                        <strong className="text-ink">77 districts</strong>, from Mechi to Mahakali,
+                        Himal to Terai.
+                    </p>
                 </div>
-
-                {/* Stats under marquee */}
-                {/* <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                    className="max-w-7xl mx-auto px-8 lg:px-12 mt-12 flex flex-wrap items-center justify-center gap-8 md:gap-16"
-                >
-                    <div className="text-center">
-                        <div className="text-3xl md:text-4xl font-bold text-white mb-1">
-                            <CountUp to={distributionDistricts.length} duration={2} startWhen={true} />+
-                        </div>
-                        <div className="text-white/50 text-sm uppercase tracking-wider">Districts</div>
-                    </div>
-                    <div className="w-px h-12 bg-white/20 hidden md:block" />
-                    <div className="text-center">
-                        <div className="text-3xl md:text-4xl font-bold text-white mb-1">500+</div>
-                        <div className="text-white/50 text-sm uppercase tracking-wider">Retailers</div>
-                    </div>
-                    <div className="w-px h-12 bg-white/20 hidden md:block" />
-                    <div className="text-center">
-                        <div className="text-3xl md:text-4xl font-bold text-white mb-1">Pan Nepal</div>
-                        <div className="text-white/50 text-sm uppercase tracking-wider">Coverage</div>
-                    </div>
-                </motion.div> */}
             </section>
-
-
-            {/* <NepalOutline>
-                <div></div>
-            </NepalOutline> */}
 
             {/* About Section Continuation */}
             <div id="about">
