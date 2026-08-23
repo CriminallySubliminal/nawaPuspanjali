@@ -6,6 +6,8 @@ import { ProductDetail } from './pages/ProductDetail';
 import { Products } from './pages/Products';
 import { About } from './pages/About';
 import { Contact } from './pages/Contact';
+import { Terms } from './pages/Terms';
+import { Privacy } from './pages/Privacy';
 import { products } from './data/catalog';
 
 export const routes: RouteRecord[] = [
@@ -23,6 +25,8 @@ export const routes: RouteRecord[] = [
             },
             { path: 'about', element: <About /> },
             { path: 'contact', element: <Contact /> },
+            { path: 'terms', element: <Terms /> },
+            { path: 'privacy', element: <Privacy /> },
         ],
     },
 ];
