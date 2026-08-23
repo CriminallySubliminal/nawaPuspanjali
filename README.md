@@ -65,8 +65,8 @@ state rather than crashing).
 
 ## Deployment
 
-`vercel.json` targets Vercel. Because every route is already prerendered to its
-own static HTML file, Vercel's default static-file serving resolves clean URLs
-(`/products` → `dist/products.html`) without help — double check any rewrite
-rules here before changing them, since a catch-all rewrite to `index.html` would
-serve the homepage's markup for every URL and defeat prerendering.
+Targets Vercel. Every route is already prerendered to its own static HTML file
+(`dist/products.html`, `dist/about.html`, etc.), so `vercel.json` sets
+`"cleanUrls": true` to map `/products` → `dist/products.html` — Vercel does not
+do this by default. Don't add a catch-all rewrite to `index.html` here: that
+would serve the homepage's markup for every URL and defeat prerendering.
