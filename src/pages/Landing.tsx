@@ -5,7 +5,7 @@ import { Card } from '../components/ui/Card';
 import CountUp from '../components/CountUp';
 import UnifiedFeaturesSection from '../components/layout/UnifiedFeaturesSection';
 import NepalReachMap from '../components/layout/NepalReachMap';
-import HeroNotebookFan from '../components/layout/HeroNotebookFan';
+import HeroNotebookBento from '../components/layout/HeroNotebookBento';
 import { About } from './About';
 import pathsalaLogo from '../assets/images/logos/pathsala.png?w=300&format=webp';
 import puspanjaliPlusLogo from '../assets/images/logos/puspanjali.png?w=300&format=webp';
@@ -57,7 +57,7 @@ export function Landing() {
                             transition={{ duration: 0.6, delay: 0.15 }}
                             className="mx-auto w-full max-w-md lg:max-w-none"
                         >
-                            <HeroNotebookFan />
+                            <HeroNotebookBento />
                         </motion.div>
                     </div>
                 </div>
