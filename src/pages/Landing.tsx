@@ -21,7 +21,7 @@ export function Landing() {
             {/* ===== Hero ===== */}
             <section className="relative w-full bg-paper py-16 lg:py-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
-                    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[3fr_2fr]">
+                    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1fr]">
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
