@@ -111,6 +111,7 @@ export function Contact() {
                                 icon: <LocationIcon />,
                                 title: 'Visit Us',
                                 content: 'Jyamire, Chitwan, Nepal',
+                                href: '#location',
                             },
                             {
                                 icon: <EmailIcon />,
@@ -171,7 +172,7 @@ export function Contact() {
                                 </div>
                             </div>
                             <div className="flex-shrink-0">
-                                <span className="inline-flex items-center gap-2 px-6 py-3 rounded-[4px] bg-white text-[#128C7E] font-bold">
+                                <span className="inline-flex items-center gap-2 whitespace-nowrap px-6 py-3 rounded-[4px] bg-white text-[#128C7E] font-bold">
                                     Chat Now
                                     <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -395,7 +396,7 @@ export function Contact() {
             </section>
 
             {/* ─── Map / Location Section ─── */}
-            <section className="relative z-10 py-16">
+            <section id="location" className="relative z-10 py-16 scroll-mt-24">
                 <div className="container-wide">
                     <motion.div
                         initial="hidden"
@@ -447,25 +448,23 @@ export function Contact() {
                         className="mt-6"
                     >
                         <Card className="p-5 md:hidden">
-                            <div className="flex items-center gap-4">
+                            <div className="flex items-center gap-4 mb-4">
                                 <div className="w-10 h-10 bg-surface text-ink rounded-[4px] flex items-center justify-center shrink-0">
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                     </svg>
                                 </div>
-                                <div className="flex-1">
-                                    <h3 className="font-semibold text-ink">Jyamire, Chitwan, Nepal</h3>
-                                </div>
-                                <a
-                                    href="https://www.google.com/maps?q=27.617296011390057,84.54562497041809"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={buttonVariants({ variant: 'filled' })}
-                                >
-                                    Directions
-                                </a>
+                                <h3 className="font-semibold text-ink">Jyamire, Chitwan, Nepal</h3>
                             </div>
+                            <a
+                                href="https://www.google.com/maps?q=27.617296011390057,84.54562497041809"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={cn(buttonVariants({ variant: 'filled' }), 'w-full')}
+                            >
+                                Directions
+                            </a>
                         </Card>
                     </motion.div>
                 </div>
@@ -558,7 +557,7 @@ export function Contact() {
                                     href={WHATSAPP_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-3 px-8 py-4 bg-[#25D366] text-white font-bold rounded-[4px] transition-colors hover:bg-[#1fb955]"
+                                    className="inline-flex items-center gap-3 whitespace-nowrap px-8 py-4 bg-[#25D366] text-white font-bold rounded-[4px] transition-colors hover:bg-[#1fb955]"
                                 >
                                     <WhatsAppIcon className="w-5 h-5" />
                                     WhatsApp Us

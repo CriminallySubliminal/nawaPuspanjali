@@ -50,6 +50,11 @@ export function MobileNav({ items }: MobileNavProps) {
         aria-label="Open menu"
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
+        /* Stays mounted (and clickable) even while the drawer below is open,
+           so its z-index has to stay under the drawer's backdrop/panel
+           (z-61/62) - otherwise it sits on top of the drawer's own close
+           button and swallows the click. Same z-61/62 tier is used by the
+           Products page's filter sheet for the same reason. */
         className="fixed right-6 top-5 z-[60] flex h-10 w-10 flex-col items-center justify-center gap-1.5"
       >
         <span className="h-0.5 w-6 bg-ink" />
@@ -57,7 +62,7 @@ export function MobileNav({ items }: MobileNavProps) {
       </button>
 
       <div
-        className={`fixed inset-0 z-[55] bg-ink/40 transition-opacity duration-300 ${
+        className={`fixed inset-0 z-[61] bg-ink/40 transition-opacity duration-300 ${
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         onClick={() => setOpen(false)}
@@ -66,7 +71,7 @@ export function MobileNav({ items }: MobileNavProps) {
 
       <aside
         id="mobile-nav-panel"
-        className={`fixed right-0 top-0 z-[56] flex h-full w-full max-w-xs transform flex-col gap-2 bg-paper p-8 pt-24 shadow-heavy transition-transform duration-300 ${
+        className={`fixed right-0 top-0 z-[62] flex h-full w-full max-w-xs transform flex-col gap-2 bg-paper p-8 pt-24 shadow-heavy transition-transform duration-300 ${
           open ? 'translate-x-0' : 'translate-x-full'
         }`}
         aria-hidden={!open}

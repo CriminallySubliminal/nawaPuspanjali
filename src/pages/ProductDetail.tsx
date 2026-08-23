@@ -235,7 +235,7 @@ export function ProductDetail() {
                 {selectedRuling && (
                     <motion.div
                         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/90"
+                        className="fixed inset-0 z-[61] flex items-center justify-center p-4 bg-ink/90"
                         onClick={() => setSelectedRuling(null)}
                     >
                         <motion.div

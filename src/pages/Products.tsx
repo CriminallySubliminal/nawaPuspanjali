@@ -147,14 +147,18 @@ export function Products() {
                                 Filters
                             </button>
 
+                            {/* z-61/62, not 55/56: MobileNav's hamburger toggle is
+                                always mounted at z-60, so this sheet has to sit
+                                above it or its own close button becomes unclickable
+                                behind the hamburger. */}
                             <div
-                                className={`fixed inset-0 z-[55] bg-ink/40 transition-opacity duration-300 ${filterSheetOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+                                className={`fixed inset-0 z-[61] bg-ink/40 transition-opacity duration-300 ${filterSheetOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
                                     }`}
                                 onClick={() => setFilterSheetOpen(false)}
                                 aria-hidden="true"
                             />
                             <aside
-                                className={`fixed right-0 top-0 z-[56] h-full w-full max-w-xs transform overflow-y-auto bg-paper p-6 pt-8 shadow-heavy transition-transform duration-300 ${filterSheetOpen ? 'translate-x-0' : 'translate-x-full'
+                                className={`fixed right-0 top-0 z-[62] h-full w-full max-w-xs transform overflow-y-auto bg-paper p-6 pt-8 shadow-heavy transition-transform duration-300 ${filterSheetOpen ? 'translate-x-0' : 'translate-x-full'
                                     }`}
                                 aria-hidden={!filterSheetOpen}
                             >

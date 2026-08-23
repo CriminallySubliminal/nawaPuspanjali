@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-[4px] px-6 py-3 text-sm font-bold transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[4px] px-6 py-3 text-sm font-bold transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed',
   {
     variants: {
       variant: {
