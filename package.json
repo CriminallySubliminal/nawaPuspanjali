@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite-react-ssg dev",
     "validate:catalog": "tsx scripts/validate-catalog.ts",
-    "build": "npm run validate:catalog && tsc -b && vite-react-ssg build",
+    "validate:dist": "tsx scripts/validate-dist.ts",
+    "build": "npm run validate:catalog && tsc -b && vite-react-ssg build && npm run validate:dist",
     "lint": "eslint .",
     "preview": "vite preview",
     "build:map": "tsx scripts/build-nepal-map.ts"
