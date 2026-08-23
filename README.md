@@ -1,73 +1,72 @@
-# React + TypeScript + Vite
+# Nawa Puspanjali
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Marketing and catalogue site for Nawa Puspanjali Copy Tatha Stationery Udhyog, a
+notebook manufacturer in Chitwan, Nepal. Fully static: there is no backend or
+database at runtime, and no data fetched at request time — every product page is
+prerendered at build time from a hand-maintained catalog.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19 + TypeScript, built with Vite
+- [vite-react-ssg](https://github.com/Alex-liutao/vite-react-ssg) prerenders every
+  route (75+ pages: home, products, about, contact, and one page per notebook) to
+  static HTML at build time
+- Tailwind CSS v4 (config lives in `src/index.css` via `@theme`, not a
+  `tailwind.config.js`)
+- framer-motion for animation
+- `vite-imagetools` for responsive, format-converted image imports
+  (`?w=800&format=webp`)
+- EmailJS ([@emailjs/browser](https://www.emailjs.com/)) sends the contact form
+  directly from the browser — no server involved
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Dev server (no prerendering — plain client-side rendering) |
+| `npm run build` | Validates the catalog, type-checks, then prerenders every route to `dist/` |
+| `npm run preview` | Serves the production build from `dist/` locally |
+| `npm run lint` | ESLint |
+| `npm run validate:catalog` | Checks `src/data/catalog.ts` for dangling references (unknown brand/type/size/ruling, missing cover image) and runs automatically before every build |
+| `npm run build:map` | Regenerates `src/data/nepal-map.generated.ts` from the source GeoJSON in `src/assets` — only needed if the district map data changes |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## The catalog is hand-maintained
+
+`src/data/catalog.ts` was generated once from a since-retired backend database and
+is now edited directly. To add a product: drop a cover image into
+`src/assets/covers/` named `<product-slug>.png` (or `.jpg`), then add a matching
+entry to the `products` array in `catalog.ts`. `npm run validate:catalog` (part of
+`npm run build`) will fail loudly if the slug, brand, type, size, or ruling
+references don't line up, or if the cover image is missing.
+
+## Environment variables
+
+The contact form needs three EmailJS values, set at **build time** (Vite inlines
+`import.meta.env.VITE_*` into the static bundle — these must be present wherever
+`npm run build` actually runs, e.g. as project environment variables on the host,
+not only in a local `.env`):
+
 ```
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
+```
+
+Without these, the site still builds and every other page works normally — only
+the contact form's submit action fails (it catches the error and shows an error
+state rather than crashing).
+
+## Deployment
+
+`vercel.json` targets Vercel. Because every route is already prerendered to its
+own static HTML file, Vercel's default static-file serving resolves clean URLs
+(`/products` → `dist/products.html`) without help — double check any rewrite
+rules here before changing them, since a catch-all rewrite to `index.html` would
+serve the homepage's markup for every URL and defeat prerendering.

@@ -22,27 +22,41 @@ export function Products() {
     const [selectedSizeSlug, setSelectedSizeSlug] = useState<string | null>(null);
     const [filterSheetOpen, setFilterSheetOpen] = useState(false);
 
-    // Synchronize selection state with URL parameters
-    useEffect(() => {
+    // Adjust local selection state when the URL's search params change
+    // (back/forward navigation, or a direct link with a query string) - during
+    // render rather than in an effect, since these are local state and the
+    // change needs to land before paint. Same pattern as MobileNav's route
+    // watcher: https://react.dev/learn/you-might-not-need-an-effect
+    const paramsSignature = `${brandParam}|${typeParam}|${sizeParam}`;
+    const [prevParamsSignature, setPrevParamsSignature] = useState(paramsSignature);
+    if (paramsSignature !== prevParamsSignature) {
+        setPrevParamsSignature(paramsSignature);
         const urlBrand = brandParam ? brands.find(b => b.slug === brandParam) : null;
         if (urlBrand) {
             setSelectedBrandSlug(urlBrand.slug);
         } else if (brands.length > 0) {
-            const firstBrand = brands[0];
-            setSelectedBrandSlug(firstBrand.slug);
-            setSearchParams(prev => {
-                prev.set('brand', firstBrand.slug);
-                return prev;
-            }, { replace: true });
+            setSelectedBrandSlug(brands[0].slug);
         }
-
         if (typeParam && types.some(t => t.slug === typeParam)) {
             setSelectedTypeSlug(typeParam);
         }
         if (sizeParam && allSizeSpecs.some(s => s.slug === sizeParam)) {
             setSelectedSizeSlug(sizeParam);
         }
-    }, [brandParam, typeParam, sizeParam, setSearchParams]);
+    }
+
+    // Writing back to the URL is a genuine external-system side effect (unlike
+    // the local state above), so it has to stay in an effect.
+    useEffect(() => {
+        const validBrand = brandParam ? brands.some(b => b.slug === brandParam) : false;
+        if (!validBrand && brands.length > 0) {
+            const firstBrand = brands[0];
+            setSearchParams(prev => {
+                prev.set('brand', firstBrand.slug);
+                return prev;
+            }, { replace: true });
+        }
+    }, [brandParam, setSearchParams]);
 
     const filteredResults = useMemo(() => {
         return products.filter(p => {
@@ -68,25 +82,26 @@ export function Products() {
         return allSizeSpecs.filter(s => slugsInScope.has(s.slug));
     }, [selectedBrandSlug, selectedTypeSlug]);
 
-    useEffect(() => {
-        if (availableTypes.length > 0) {
-            if (!availableTypes.some(t => t.slug === selectedTypeSlug)) {
-                setSelectedTypeSlug(availableTypes[0].slug);
-            }
-        } else {
-            setSelectedTypeSlug(null);
+    // Re-pick a valid type/size whenever the available set changes (e.g. the
+    // brand changed and the old selection no longer applies) - during render,
+    // same reasoning as the URL sync above. Guarded on the memoized array's
+    // own identity, not its contents, so a user picking an already-valid type
+    // doesn't retrigger this.
+    const [prevAvailableTypes, setPrevAvailableTypes] = useState(availableTypes);
+    if (availableTypes !== prevAvailableTypes) {
+        setPrevAvailableTypes(availableTypes);
+        if (!availableTypes.some(t => t.slug === selectedTypeSlug)) {
+            setSelectedTypeSlug(availableTypes[0]?.slug ?? null);
         }
-    }, [availableTypes, selectedTypeSlug]);
+    }
 
-    useEffect(() => {
-        if (availableSizes.length > 0) {
-            if (!availableSizes.some(s => s.slug === selectedSizeSlug)) {
-                setSelectedSizeSlug(availableSizes[0].slug);
-            }
-        } else {
-            setSelectedSizeSlug(null);
+    const [prevAvailableSizes, setPrevAvailableSizes] = useState(availableSizes);
+    if (availableSizes !== prevAvailableSizes) {
+        setPrevAvailableSizes(availableSizes);
+        if (!availableSizes.some(s => s.slug === selectedSizeSlug)) {
+            setSelectedSizeSlug(availableSizes[0]?.slug ?? null);
         }
-    }, [availableSizes, selectedSizeSlug]);
+    }
 
     const selectedBrand = brands.find(b => b.slug === selectedBrandSlug);
 
